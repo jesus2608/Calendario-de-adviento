@@ -2,7 +2,7 @@
 // 1. CONFIGURACIÓN DE FECHA Y MODO DE PRUEBA
 // =========================================================
 // Pon MODO_PRUEBA = false cuando quieras que funcione con la fecha real de diciembre.
-const MODO_PRUEBA = true;
+const MODO_PRUEBA = false;
 const DIA_SIMULADO = 20; // Del 1 al 20 abiertos para probar todos los planes
 
 function obtenerDiaActualDisponible() {
