@@ -2,8 +2,8 @@
 // 1. CONFIGURACIÓN DE FECHA Y MODO DE PRUEBA
 // =========================================================
 // Pon MODO_PRUEBA = false cuando quieras que funcione con la fecha real de diciembre.
-const MODO_PRUEBA = false;
-const DIA_SIMULADO = 20; // Del 1 al 20 abiertos para probar todos los planes (incluido el 20)
+const MODO_PRUEBA = true;
+const DIA_SIMULADO = 20; // Del 1 al 20 abiertos para probar todos los planes
 
 function obtenerDiaActualDisponible() {
     if (MODO_PRUEBA) {
@@ -252,7 +252,7 @@ const IMAGEN_CONSOLA_TV_FALLBACK = "data:image/svg+xml;utf8," + encodeURICompone
   <rect width="640" height="380" fill="url(#tvBg)"/>
   <text x="320" y="165" font-size="92" text-anchor="middle">🎮❤️</text>
   <text x="320" y="245" font-family="Georgia, serif" font-weight="bold" font-size="28" fill="#ffe9a2" text-anchor="middle">¡Partida cargada!</text>
-  <text x="320" y="285" font-family="Georgia, serif" font-size="18" fill="#93c5fd" text-anchor="middle">Guarda tu foto como "recuerdo9.jpg" en la carpeta</text>
+  <text x="320" y="285" font-family="Georgia, serif" font-size="18" fill="#93c5fd" text-anchor="middle">Guarda tu foto como "recuerdo9.jpeg" en la carpeta</text>
 </svg>
 `);
 
@@ -331,14 +331,18 @@ const SORPRESAS = {
         extra: "🎟️ VALE POR: Sesión de cine en casa con peli de Harry Potter + chuches ❤️"
     },
     5: {
-        emoji: "🧳",
-        titulo: "¡Empieza el viaje familiar!",
-        mensaje: "Hoy toca disfrutar en familia. ¡Guarda energía porque a la vuelta siguen las sorpresas del calendario! ❤️"
+        tipo: "dj-cabina",
+        emoji: "🎧",
+        titulo: "🎧 ¡DJ Fufi al mando del viaje! 🚗🎶",
+        mensaje: "¡Empezamos el viaje y ahora tienes el poder de la música durante un ratillo! Ponte tus temazos favoritos que hoy eres la DJ oficial del coche. 🎶✨❤️",
+        extra: "🎟️ VALE POR: Control absoluto de la música del viaje durante un buen rato 🎧🚗"
     },
     6: {
-        emoji: "❄️",
-        titulo: "Día de viaje en familia",
-        mensaje: "Disfruta muchísimo de este día especial en familia. ¡Te quiero muchísimo, Fufi! ❤️"
+        tipo: "arbol-luces-malaga",
+        emoji: "🎄",
+        frase: "¡Es tiempo de ver las luces de Málaga!",
+        mensaje: "Abrígate bien y prepárate para pasear de la mano bajo las luces de Calle Larios y disfrutar del ambiente navideño de Málaga juntos. ✨🎄❤️",
+        extra: "🎟️ VALE POR: Escapada navideña a ver las luces de Málaga juntos ✨🎄"
     },
     7: {
         tipo: "velitas-colombia",
@@ -389,7 +393,7 @@ const SORPRESAS = {
             etiqueta: "Opción Mágica",
             titulo: "Seguimos con Harry Potter",
             audio: "Harry.mp3",
-            imagen: "harry4.jpg",
+            imagen: "harry.jpg",
             fallbackImagen: IMAGEN_HARRY_POTTER_FALLBACK,
             descripcion: "🪄 ¡Manta, palomitas y seguimos con nuestro maratón mágico de Harry Potter! ⚡❤️",
             vale: "🎟️ VALE POR: Tarde de sofá y peli de Harry Potter juntos 🪄🍿"
@@ -423,7 +427,7 @@ const SORPRESAS = {
     14: {
         tipo: "camara-polaroid",
         emoji: "📸",
-        imagen: "recuerdo14.jpeg",
+        imagen: "recuerdo14.jpg",
         pieFoto: "Un recuerdo inolvidable juntos ❤️",
         titulo: "📸 ¡Sonríe, Fufi! ❤️",
         mensaje: "Porque cada momento a tu lado merece quedarse guardado para siempre en una foto. ¡Te quiero muchísimo!",
@@ -449,35 +453,35 @@ const SORPRESAS = {
                 puesto: 1,
                 nombre: "Dragon Ball",
                 nota: "El rey indiscutible, el origen de todo 🔥🐉",
-                imagen: "dragonball.jpg",
+                imagen: "anime_dragonball.jpg",
                 fallback: crearMiniaturaAnimeSvg("🐉", "Dragon Ball", "#ea580c", "#9a3412")
             },
             {
                 puesto: 2,
                 nombre: "One Piece",
                 nota: "La mayor aventura pirata de la historia 🏴‍☠️👒",
-                imagen: "onepiece.jpg",
+                imagen: "anime_onepiece.jpg",
                 fallback: crearMiniaturaAnimeSvg("🏴‍☠️", "One Piece", "#dc2626", "#1d4ed8")
             },
             {
                 puesto: 3,
                 nombre: "Kimetsu no Yaiba",
                 nota: "Animación brutal y pura emoción ⚔️🌊",
-                imagen: "kimetsu.jpg",
+                imagen: "anime_kimetsu.jpg",
                 fallback: crearMiniaturaAnimeSvg("⚔️", "Kimetsu no Yaiba", "#059669", "#0f172a")
             },
             {
                 puesto: 4,
                 nombre: "Naruto",
                 nota: "El camino ninja que nunca se olvida 🍥🦊",
-                imagen: "naruto.jpg",
+                imagen: "anime_naruto.jpg",
                 fallback: crearMiniaturaAnimeSvg("🍥", "Naruto", "#f97316", "#1e293b")
             },
             {
                 puesto: 5,
                 nombre: "JoJo's Bizarre Adventure",
                 nota: "Depende del mood a día de hoy... ¡Ora ora ora! ⭐🕺",
-                imagen: "dio.jpg",
+                imagen: "anime_jojos.jpg",
                 fallback: crearMiniaturaAnimeSvg("⭐", "JoJo's Bizarre", "#7e22ce", "#3b0764")
             }
         ]
@@ -485,8 +489,8 @@ const SORPRESAS = {
     17: {
         tipo: "telefono-spotify",
         emoji: "📱",
-        cancion: "recuerdo17.mp3",
-        nombreCancion: "I was made for loving you 💚",
+        cancion: "cancion17.mp3",
+        nombreCancion: "Nuestra Canción en Spotify 💚",
         artista: "Para ti, Fufi ❤️",
         caratulaEmoji: "💚🎶",
         titulo: "📱 ¡Ha saltado Spotify con nuestra canción! 🎶",
@@ -521,7 +525,7 @@ const SORPRESAS = {
             {
                 id: "sims",
                 etiqueta: "💚 Jugar a Los Sims",
-                imagen: "sims.jpg", // Guarda tu imagen en la carpeta con este nombre
+                imagen: "sims.jpg",
                 fallback: IMAGEN_SIMS_FALLBACK,
                 tituloExito: "💚 ¡Tarde de Los Sims en modo relax!",
                 mensajeExito: "Prepara la mantita porque hoy toca construir casas, liar dramas virtuales y pasar la tarde pegaditos sin salir de casa. ❤️",
@@ -530,7 +534,7 @@ const SORPRESAS = {
             {
                 id: "ittakestwo",
                 etiqueta: "🧸 Jugar a It Takes Two",
-                imagen: "ittakestwo.jpg", // Guarda tu imagen en la carpeta con este nombre
+                imagen: "ittakestwo.jpg",
                 fallback: IMAGEN_IT_TAKES_TWO_FALLBACK,
                 tituloExito: "🧸 ¡Aventura cooperativa en It Takes Two!",
                 mensajeExito: "Cada uno con su mando bajo la manta para superar niveles en equipo y echarnos unas buenas risas juntitos. ❤️",
@@ -539,7 +543,7 @@ const SORPRESAS = {
             {
                 id: "peli",
                 etiqueta: "🎬 Ver una peli",
-                imagen: "peli20.jpg", // Guarda tu imagen en la carpeta con este nombre
+                imagen: "peli20.jpg",
                 fallback: IMAGEN_PELI_COZY_FALLBACK,
                 tituloExito: "🎬 ¡Sofá, manta y peli sin mover un dedo!",
                 mensajeExito: "Tú eliges la película, nos tapamos hasta arriba y recargamos la batería social abrazaditos. ❤️",
@@ -827,6 +831,140 @@ document.addEventListener("DOMContentLoaded", () => {
     const hpRevealTitle = document.getElementById("hp-reveal-title");
     const hpRevealText = document.getElementById("hp-reveal-text");
     const hpRevealExtra = document.getElementById("hp-reveal-extra");
+
+    // ---------------------------------------------------------
+    // ESCENA 5: DJ PINCHANDO EN BUCLE (DÍA 5)
+    // ---------------------------------------------------------
+    const djStage = document.createElement("div");
+    djStage.id = "dj-stage";
+    djStage.className = "dj-stage hidden";
+    djStage.innerHTML = `
+        <span id="dj-badge" class="result-badge">Día 5 — ¡Empieza el Viaje! 🎧🚗</span>
+        <h2 id="dj-title">🎧 ¡DJ Fufi al mando del viaje! 🚗🎶</h2>
+
+        <div class="dj-booth-scene">
+            <div class="dj-spotlight dj-spot-left"></div>
+            <div class="dj-spotlight dj-spot-right"></div>
+
+            <span class="dj-floating-note dj-n1">🎵</span>
+            <span class="dj-floating-note dj-n2">🎶</span>
+            <span class="dj-floating-note dj-n3">♪</span>
+
+            <div class="dj-character">
+                <div class="dj-head">
+                    😎
+                    <span class="dj-headphones-badge">🎧</span>
+                </div>
+            </div>
+
+            <div class="dj-deck-table">
+                <div class="dj-turntable">
+                    <div class="dj-vinyl-sticker">❤️</div>
+                    <span class="dj-scratch-hand">🖐️</span>
+                </div>
+
+                <div class="dj-mixer">
+                    <div class="dj-vu-meters">
+                        <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                    <div class="dj-crossfader">
+                        <div class="dj-crossfader-knob"></div>
+                    </div>
+                </div>
+
+                <div class="dj-turntable right">
+                    <div class="dj-vinyl-sticker">🎶</div>
+                </div>
+            </div>
+        </div>
+
+        <p id="dj-text" class="dj-message"></p>
+        <div id="dj-extra" class="result-extra hidden"></div>
+    `;
+    modalBox.appendChild(djStage);
+
+    const djBadge = document.getElementById("dj-badge");
+    const djTitle = document.getElementById("dj-title");
+    const djText = document.getElementById("dj-text");
+    const djExtra = document.getElementById("dj-extra");
+
+    // ---------------------------------------------------------
+    // ESCENA 6: ÁRBOL DE NAVIDAD + LUCES DE MÁLAGA SINCRONIZADO (DÍA 6)
+    // ---------------------------------------------------------
+    const mtStage = document.createElement("div");
+    mtStage.id = "mt-stage";
+    mtStage.className = "mt-stage hidden";
+    mtStage.innerHTML = `
+        <span id="mt-badge" class="result-badge">Día 6 — Luces de Málaga ✨🎄</span>
+
+        <h2 id="mt-sync-phrase" class="mt-sync-phrase"></h2>
+
+        <div class="mt-tree-arena">
+            <div id="mt-ambient-glow" class="mt-ambient-glow"></div>
+
+            <div id="mt-star" class="mt-star">⭐</div>
+
+            <!-- Piso 4 (punta superior) -->
+            <div id="mt-tier-4" class="mt-tier mt-tier-4">
+                <div class="mt-bulbs">
+                    <span class="mt-bulb gold"></span>
+                    <span class="mt-bulb warm"></span>
+                </div>
+            </div>
+
+            <!-- Piso 3 -->
+            <div id="mt-tier-3" class="mt-tier mt-tier-3">
+                <div class="mt-bulbs">
+                    <span class="mt-bulb warm"></span>
+                    <span class="mt-bulb ruby"></span>
+                    <span class="mt-bulb gold"></span>
+                </div>
+            </div>
+
+            <!-- Piso 2 -->
+            <div id="mt-tier-2" class="mt-tier mt-tier-2">
+                <div class="mt-bulbs">
+                    <span class="mt-bulb gold"></span>
+                    <span class="mt-bulb warm"></span>
+                    <span class="mt-bulb gold"></span>
+                    <span class="mt-bulb ruby"></span>
+                </div>
+            </div>
+
+            <!-- Piso 1 (base inferior) -->
+            <div id="mt-tier-1" class="mt-tier mt-tier-1">
+                <div class="mt-bulbs">
+                    <span class="mt-bulb ruby"></span>
+                    <span class="mt-bulb gold"></span>
+                    <span class="mt-bulb warm"></span>
+                    <span class="mt-bulb gold"></span>
+                    <span class="mt-bulb warm"></span>
+                </div>
+            </div>
+
+            <div class="mt-trunk"></div>
+        </div>
+
+        <div id="mt-delivery" class="mt-delivery hidden">
+            <p id="mt-text"></p>
+            <div id="mt-extra" class="result-extra hidden"></div>
+            <button id="mt-replay" class="tm-replay-btn" type="button">✨ Volver a encender el árbol</button>
+        </div>
+    `;
+    modalBox.appendChild(mtStage);
+
+    const mtBadge = document.getElementById("mt-badge");
+    const mtSyncPhrase = document.getElementById("mt-sync-phrase");
+    const mtAmbientGlow = document.getElementById("mt-ambient-glow");
+    const mtStar = document.getElementById("mt-star");
+    const mtTier1 = document.getElementById("mt-tier-1");
+    const mtTier2 = document.getElementById("mt-tier-2");
+    const mtTier3 = document.getElementById("mt-tier-3");
+    const mtTier4 = document.getElementById("mt-tier-4");
+    const mtDelivery = document.getElementById("mt-delivery");
+    const mtText = document.getElementById("mt-text");
+    const mtExtra = document.getElementById("mt-extra");
+    const mtReplay = document.getElementById("mt-replay");
 
     // ---------------------------------------------------------
     // ESCENA 7: DÍA DE LAS VELITAS EN COLOMBIA (DÍA 7)
@@ -1837,6 +1975,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let temporizadorTocadiscos = null;
     let temporizadorMp3 = null;
     let intervaloAnios = null;
+    let temporizadoresArbolMalaga = [];
     let temporizadoresVelitas = [];
     let temporizadoresConsola = [];
     let temporizadoresCamara = [];
@@ -1850,6 +1989,8 @@ document.addEventListener("DOMContentLoaded", () => {
             "is-turntable",
             "is-puzzle",
             "is-hp-quiz",
+            "is-dj-booth",
+            "is-malaga-tree",
             "is-velitas",
             "is-hippo",
             "is-console-tv",
@@ -1872,6 +2013,8 @@ document.addEventListener("DOMContentLoaded", () => {
         ttStage.classList.add("hidden");
         pzStage.classList.add("hidden");
         hpStage.classList.add("hidden");
+        djStage.classList.add("hidden");
+        mtStage.classList.add("hidden");
         vlStage.classList.add("hidden");
         hhStage.classList.add("hidden");
         ctStage.classList.add("hidden");
@@ -1896,6 +2039,8 @@ document.addEventListener("DOMContentLoaded", () => {
         clearTimeout(temporizadorMp3);
         clearInterval(intervaloAnios);
         clearInterval(intervaloPorcentajeTv);
+        temporizadoresArbolMalaga.forEach((id) => clearTimeout(id));
+        temporizadoresArbolMalaga = [];
         temporizadoresVelitas.forEach((id) => clearTimeout(id));
         temporizadoresVelitas = [];
         temporizadoresConsola.forEach((id) => clearTimeout(id));
@@ -1970,6 +2115,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 mostrarPreguntaYPuzzle(datos, dia);
             } else if (datos && datos.tipo === "quiz-pistas-hp") {
                 iniciarQuizPistasHP(datos, dia);
+            } else if (datos && datos.tipo === "dj-cabina") {
+                iniciarDjCabina(datos, dia);
+            } else if (datos && datos.tipo === "arbol-luces-malaga") {
+                iniciarArbolLucesMalaga(datos, dia);
             } else if (datos && datos.tipo === "velitas-colombia") {
                 iniciarJuegoVelitas(datos, dia);
             } else if (datos && datos.tipo === "happy-hippo-word") {
@@ -2350,7 +2499,105 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // ---------------------------------------------------------
-    // 3E. JUEGO DÍA DE LAS VELITAS EN COLOMBIA (DÍA 7)
+    // 3E. DJ PINCHANDO EN BUCLE (DÍA 5)
+    // ---------------------------------------------------------
+    function iniciarDjCabina(datos, dia = 5) {
+        limpiarTemporizadores();
+        ocultarTodasLasVistasModal();
+
+        modalBox.classList.add("is-dj-booth");
+        djStage.classList.remove("hidden");
+        djBadge.textContent = `Día ${dia} — ¡Empieza el Viaje! 🎧🚗`;
+        djTitle.textContent = datos.titulo || "🎧 ¡DJ Fufi al mando del viaje! 🚗🎶";
+        djText.textContent = datos.mensaje || "";
+
+        if (datos.extra) {
+            djExtra.textContent = datos.extra;
+            djExtra.classList.remove("hidden");
+        } else {
+            djExtra.classList.add("hidden");
+        }
+
+        modalOverlay.classList.remove("hidden");
+    }
+
+    // ---------------------------------------------------------
+    // 3F. ÁRBOL DE NAVIDAD + LUCES DE MÁLAGA SINCRONIZADO (DÍA 6)
+    // ---------------------------------------------------------
+    let diaArbolMalagaActual = 6;
+
+    function iniciarArbolLucesMalaga(datos, dia = 6) {
+        limpiarTemporizadores();
+        ocultarTodasLasVistasModal();
+        diaArbolMalagaActual = dia;
+
+        modalBox.classList.add("is-malaga-tree");
+        mtStage.classList.remove("hidden");
+        mtBadge.textContent = `Día ${dia} — Luces de Málaga ✨🎄`;
+
+        mtAmbientGlow.className = "mt-ambient-glow";
+        mtStar.classList.remove("lit");
+        [mtTier1, mtTier2, mtTier3, mtTier4].forEach((t) => t.classList.remove("lit"));
+        mtDelivery.classList.add("hidden");
+
+        const frase = datos.frase || "¡Es tiempo de ver las luces de Málaga!";
+        const palabras = frase.split(" ");
+        mtSyncPhrase.innerHTML = "";
+
+        const palabrasEls = palabras.map((palabra) => {
+            const span = document.createElement("span");
+            span.className = "mt-word";
+            span.textContent = palabra;
+            mtSyncPhrase.appendChild(span);
+            return span;
+        });
+
+        modalOverlay.classList.remove("hidden");
+
+        const totalPasos = 5;
+        const nivelesArbol = [mtTier1, mtTier2, mtTier3, mtTier4, mtStar];
+
+        for (let paso = 0; paso < totalPasos; paso++) {
+            const t = setTimeout(() => {
+                if (nivelesArbol[paso]) {
+                    nivelesArbol[paso].classList.add("lit");
+                }
+                if (paso < 4) {
+                    mtAmbientGlow.className = `mt-ambient-glow step-${paso + 1}`;
+                }
+
+                const hastaIndice = Math.ceil(((paso + 1) / totalPasos) * palabrasEls.length);
+                for (let w = 0; w < hastaIndice; w++) {
+                    palabrasEls[w].classList.add("lit");
+                }
+
+                if (paso === totalPasos - 1) {
+                    const tFin = setTimeout(() => {
+                        mtText.textContent = datos.mensaje || "";
+                        if (datos.extra) {
+                            mtExtra.textContent = datos.extra;
+                            mtExtra.classList.remove("hidden");
+                        } else {
+                            mtExtra.classList.add("hidden");
+                        }
+                        mtDelivery.classList.remove("hidden");
+                    }, 450);
+                    temporizadoresArbolMalaga.push(tFin);
+                }
+            }, 450 + paso * 620);
+
+            temporizadoresArbolMalaga.push(t);
+        }
+    }
+
+    mtReplay.addEventListener("click", () => {
+        if (SORPRESAS[diaArbolMalagaActual]) {
+            iniciarArbolLucesMalaga(SORPRESAS[diaArbolMalagaActual], diaArbolMalagaActual);
+        }
+    });
+
+    // ---------------------------------------------------------
+    // 3G. JUEGO DÍA DE LAS VELITAS EN COLOMBIA (DÍA 7)
     // ---------------------------------------------------------
     function iniciarJuegoVelitas(datos, dia = 7) {
         limpiarTemporizadores();
@@ -2487,7 +2734,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // ---------------------------------------------------------
-    // 3F. HAPPY HIPPO - ESCONDER LA PALABRA (DÍA 8)
+    // 3H. HAPPY HIPPO - ESCONDER LA PALABRA (DÍA 8)
     // ---------------------------------------------------------
     function iniciarJuegoHappyHippo(datos, dia = 8) {
         limpiarTemporizadores();
@@ -2583,7 +2830,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // ---------------------------------------------------------
-    // 3G. CONSOLA + TELEVISIÓN GRANDE + FOTO (DÍA 9)
+    // 3I. CONSOLA + TELEVISIÓN GRANDE + FOTO (DÍA 9)
     // ---------------------------------------------------------
     let diaConsolaActual = 9;
 
@@ -2685,7 +2932,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // ---------------------------------------------------------
-    // 3H. REPRODUCTOR MP3 + CASCOS ENCHUFÁNDOSE (DÍA 10)
+    // 3J. REPRODUCTOR MP3 + CASCOS ENCHUFÁNDOSE (DÍA 10)
     // ---------------------------------------------------------
     function iniciarReproductorMp3(datos, dia = 10) {
         limpiarTemporizadores();
@@ -2752,7 +2999,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // ---------------------------------------------------------
-    // 3I. ARREPUCHAMIENTO + DESCANSO + ¿QUÉ PREFIERES? (DÍA 11)
+    // 3K. ARREPUCHAMIENTO + DESCANSO + ¿QUÉ PREFIERES? (DÍA 11)
     // ---------------------------------------------------------
     function iniciarArrepuchamientoQuePrefieres(datos, dia = 11) {
         limpiarTemporizadores();
@@ -2872,7 +3119,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // ---------------------------------------------------------
-    // 3J. COCHE POR CARRETERA QUE VUELVE CON AZULEJOS EN BUCLE (DÍA 12)
+    // 3L. COCHE POR CARRETERA QUE VUELVE CON AZULEJOS EN BUCLE (DÍA 12)
     // ---------------------------------------------------------
     function iniciarCocheRemolque(datos, dia = 12) {
         limpiarTemporizadores();
@@ -2896,7 +3143,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // ---------------------------------------------------------
-    // 3K. PASEO NAVIDEÑO CON PREFERENCIA DE ORDEN (DÍA 13)
+    // 3M. PASEO NAVIDEÑO CON PREFERENCIA DE ORDEN (DÍA 13)
     // ---------------------------------------------------------
     function iniciarItinerarioNavidad(datos, dia = 13) {
         limpiarTemporizadores();
@@ -3045,7 +3292,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // ---------------------------------------------------------
-    // 3L. CÁMARA INSTANTÁNEA QUE DISPARA Y SACA POLAROID (DÍA 14)
+    // 3N. CÁMARA INSTANTÁNEA QUE DISPARA Y SACA POLAROID (DÍA 14)
     // ---------------------------------------------------------
     let diaCamaraActual = 14;
 
@@ -3122,7 +3369,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // ---------------------------------------------------------
-    // 3M. MÁQUINA EXPENDEDORA DE CHUCHES - ABORRONCHO (DÍA 15)
+    // 3O. MÁQUINA EXPENDEDORA DE CHUCHES - ABORRONCHO (DÍA 15)
     // ---------------------------------------------------------
     function iniciarExpendedoraChuches(datos, dia = 15) {
         limpiarTemporizadores();
@@ -3245,7 +3492,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // ---------------------------------------------------------
-    // 3N. TOP 5 ANIMES FAVORITOS - DÍA DEL OTAKU (DÍA 16)
+    // 3P. TOP 5 ANIMES FAVORITOS - DÍA DEL OTAKU (DÍA 16)
     // ---------------------------------------------------------
     function iniciarTopAnimesOtaku(datos, dia = 16) {
         limpiarTemporizadores();
@@ -3344,7 +3591,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // ---------------------------------------------------------
-    // 3O. TELÉFONO MÓVIL + ICONO SPOTIFY + CANCIÓN (DÍA 17)
+    // 3Q. TELÉFONO MÓVIL + ICONO SPOTIFY + CANCIÓN (DÍA 17)
     // ---------------------------------------------------------
     function iniciarTelefonoSpotify(datos, dia = 17) {
         limpiarTemporizadores();
@@ -3421,7 +3668,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // ---------------------------------------------------------
-    // 3P. AHORCADO + PREGUNTA FINAL (DÍA 18: LOS JUEGOS DEL HAMBRE)
+    // 3R. AHORCADO + PREGUNTA FINAL (DÍA 18: LOS JUEGOS DEL HAMBRE)
     // ---------------------------------------------------------
     let datosAhorcadoActual = null;
     let diaAhorcadoActual = 18;
@@ -3573,7 +3820,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // ---------------------------------------------------------
-    // 3Q. ESCAPE ROOM NAVIDEÑO EN BUCLE CON JAVI Y JULIA (DÍA 19)
+    // 3S. ESCAPE ROOM NAVIDEÑO EN BUCLE CON JAVI Y JULIA (DÍA 19)
     // ---------------------------------------------------------
     function iniciarEscapeRoomNavidad(datos, dia = 19) {
         limpiarTemporizadores();
@@ -3596,7 +3843,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // ---------------------------------------------------------
-    // 3R. TARDE DE ARREPUCHAMIENTO + BATERÍA SOCIAL REVENTADA (DÍA 20)
+    // 3T. TARDE DE ARREPUCHAMIENTO + BATERÍA SOCIAL REVENTADA (DÍA 20)
     // ---------------------------------------------------------
     function iniciarTardeBateriaSocial(datos, dia = 20) {
         limpiarTemporizadores();
@@ -3651,7 +3898,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // ---------------------------------------------------------
-    // 3S. PANTALLA NORMAL DE DÍA DISPONIBLE (RESTO DE DÍAS)
+    // 3U. PANTALLA NORMAL DE DÍA DISPONIBLE (RESTO DE DÍAS)
     // ---------------------------------------------------------
     function mostrarSorpresaReal(dia) {
         limpiarTemporizadores();
