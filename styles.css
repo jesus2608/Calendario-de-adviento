@@ -1,0 +1,5418 @@
+/* FONDO NAVIDEÑO */
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    color: white;
+
+    background:
+        linear-gradient(rgba(25, 5, 10, 0.45),
+                        rgba(25, 5, 10, 0.65)),
+        url("fondo.jpg")
+        center / cover fixed;
+
+    text-align: center;
+}
+
+/* CABECERA */
+
+.header {
+    background: transparent;
+    padding: 35px 15px 45px;
+    text-shadow: 3px 4px 5px #32120b;
+}
+
+.header h1 {
+    font-size: clamp(2rem, 5vw, 3.8rem);
+    color: #fff7e8;
+}
+
+.header p {
+    font-size: 1.2rem;
+}
+
+/* INTRODUCCIÓN */
+
+.intro {
+    padding: 10px 20px 35px;
+    text-shadow: 2px 2px 5px #32120b;
+}
+
+/* CALENDARIO */
+
+.calendar {
+    width: 95%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 25px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* CONTENEDOR 3D DE CADA PUERTA */
+
+.door-slot {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 0.68 / 1;
+    perspective: 1100px;
+    border-radius: 12px;
+}
+
+/* INTERIOR BRILLANTE AL ABRIR LA PUERTA */
+
+.door-inside {
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    border: 4px solid #8d7133;
+    background: radial-gradient(
+        circle at center,
+        #fffbe6 0%,
+        #ffe082 45%,
+        #b87a28 100%
+    );
+    box-shadow:
+        inset 0 0 25px #fff5cc,
+        0 0 22px rgba(255, 223, 128, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.door {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    z-index: 2;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: 5px solid #542025;
+    border-radius: 12px;
+
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            rgba(40, 0, 0, 0.18) 3px,
+            transparent 6px,
+            rgba(255, 160, 160, 0.08) 10px
+        ),
+        linear-gradient(
+            90deg,
+            #8d2938,
+            #bd4050,
+            #8e2939
+        );
+
+    box-shadow:
+        inset 0 0 0 5px #6c202b,
+        inset 0 0 0 9px #d36b75,
+        inset 0 0 15px #350b10,
+        0 8px 15px rgba(0, 0, 0, 0.6);
+
+    cursor: pointer;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition:
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.3s,
+        box-shadow 0.3s;
+    user-select: none;
+    box-sizing: border-box;
+}
+
+/* MARCO INTERIOR */
+
+.door::before {
+    content: "";
+    position: absolute;
+    inset: 13px;
+
+    border: 2px solid rgba(40, 5, 5, 0.65);
+    box-shadow:
+        inset 0 0 5px #25080a,
+        0 0 3px #e18a83;
+
+    pointer-events: none;
+}
+
+/* PLACA NUMERADA */
+
+.plaque {
+    width: 48%;
+    aspect-ratio: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(
+        135deg,
+        #ffe9a2,
+        #c9a64c,
+        #f8e6a1
+    );
+
+    border: 4px solid #8d7133;
+    border-radius: 13px;
+
+    color: #24140c;
+    font-size: clamp(1.5rem, 3vw, 3rem);
+    font-weight: bold;
+
+    box-shadow:
+        inset 0 0 7px #fff2bb,
+        0 5px 10px rgba(0, 0, 0, 0.5);
+
+    z-index: 2;
+}
+
+/* BISAGRAS */
+
+.hinge {
+    position: absolute;
+    left: 4px;
+
+    width: 8px;
+    height: 35px;
+
+    background: linear-gradient(
+        90deg,
+        #76521a,
+        #e6c56b,
+        #76521a
+    );
+
+    border: 1px solid #50300e;
+    border-radius: 3px;
+}
+
+.hinge-top {
+    top: 13%;
+}
+
+.hinge-bottom {
+    bottom: 13%;
+}
+
+/* POMO */
+
+.handle {
+    position: absolute;
+    right: 9%;
+    top: 45%;
+
+    color: #f6d36c;
+    font-size: 1.7rem;
+
+    text-shadow: 1px 2px 3px #351500;
+}
+
+/* CANDADO */
+
+.lock {
+    position: absolute;
+    bottom: 7%;
+    right: 7%;
+
+    font-size: clamp(1.1rem, 2vw, 1.8rem);
+    z-index: 3;
+}
+
+/* NIEVE DECORATIVA */
+
+.snowflake {
+    position: absolute;
+    top: 4%;
+    right: 7%;
+
+    color: #a9eee2;
+    font-size: 1.7rem;
+
+    text-shadow: 0 0 8px #8ffff0;
+}
+
+/* ESTADOS */
+
+.door.locked {
+    filter: brightness(0.55) saturate(0.75);
+}
+
+.door.unlocked {
+    border-color: #8b2735;
+    box-shadow:
+        inset 0 0 0 5px #76202c,
+        inset 0 0 0 9px #ec7d87,
+        0 0 15px rgba(255, 190, 150, 0.3),
+        0 8px 15px rgba(0, 0, 0, 0.6);
+}
+
+.door:not(.open):hover {
+    transform: translateY(-5px) scale(1.02);
+}
+
+/* ANIMACIÓN DE PUERTA ABIERTA (GIRA SOBRE BISAGRAS IZQUIERDAS) */
+
+.door.open {
+    transform: rotateY(-115deg);
+    box-shadow:
+        inset 0 0 0 5px #76202c,
+        inset 0 0 0 9px #ec7d87,
+        -12px 12px 25px rgba(0, 0, 0, 0.75);
+}
+
+/* =========================================
+   VENTANA MODAL Y ANIMACIONES FAKE-OUT
+   ========================================= */
+
+.hidden {
+    display: none !important;
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 3, 6, 0.84);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+    animation: fadeIn 0.25s ease;
+    overflow-y: auto;
+}
+
+.modal-box {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    padding: 34px 26px;
+    border-radius: 18px;
+    border: 4px solid #c9a64c;
+    background: linear-gradient(160deg, #5e1824, #2d0910);
+    color: #fff7e8;
+    box-shadow:
+        inset 0 0 25px rgba(0, 0, 0, 0.6),
+        0 20px 50px rgba(0, 0, 0, 0.85);
+    animation: popIn 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    overflow: hidden;
+}
+
+/* Estilo cuando sale el mensaje de decepción */
+.modal-box.is-scold {
+    border-color: #a83232;
+    background: linear-gradient(160deg, #2a1215, #140709);
+}
+
+/* Estilo especial de máquina del tiempo (Día 1) */
+.modal-box.is-timemachine {
+    border-color: #6ce5e8;
+    background: radial-gradient(circle at top, #1d2d44 0%, #1b0d18 65%, #12060c 100%);
+    box-shadow:
+        inset 0 0 30px rgba(108, 229, 232, 0.25),
+        0 0 40px rgba(108, 229, 232, 0.35),
+        0 20px 50px rgba(0, 0, 0, 0.9);
+}
+
+/* Estilo especial de tocadiscos vintage (Día 2) */
+.modal-box.is-turntable {
+    border-color: #e6c56b;
+    background: radial-gradient(circle at top, #4d1c16 0%, #2b0d0e 65%, #190607 100%);
+    box-shadow:
+        inset 0 0 30px rgba(230, 197, 107, 0.2),
+        0 0 40px rgba(230, 197, 107, 0.3),
+        0 20px 50px rgba(0, 0, 0, 0.9);
+}
+
+/* Estilo especial de puzzle dulce (Día 3) */
+.modal-box.is-puzzle {
+    border-color: #f3b868;
+    background: radial-gradient(circle at top, #5c2b1a 0%, #34130d 65%, #1e0907 100%);
+    box-shadow:
+        inset 0 0 30px rgba(243, 184, 104, 0.22),
+        0 0 40px rgba(243, 184, 104, 0.28),
+        0 20px 50px rgba(0, 0, 0, 0.9);
+}
+
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: none;
+    border: none;
+    color: #ffe9a2;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform 0.2s;
+    z-index: 10;
+}
+
+.modal-close:hover {
+    transform: scale(1.2);
+}
+
+/* Falsa carga */
+.fake-gift {
+    font-size: 4rem;
+    margin-bottom: 10px;
+    animation: bounceGift 0.5s infinite alternate;
+}
+
+.progress-track {
+    width: 100%;
+    height: 16px;
+    margin-top: 18px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid #c9a64c;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #c9a64c, #ffe9a2, #f6d36c);
+    transition: width 1.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Resultado (Sorpresa o Decepción) */
+.result-badge {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ffe9a2, #c9a64c);
+    color: #24140c;
+    font-weight: bold;
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+}
+
+.modal-box.is-scold .result-badge {
+    background: #8b2735;
+    color: #fff7e8;
+}
+
+.result-emoji {
+    font-size: 3.8rem;
+    margin: 6px 0 12px;
+}
+
+.modal-result h2 {
+    margin: 0 0 12px;
+    color: #ffe9a2;
+    font-size: 1.7rem;
+}
+
+.modal-box.is-scold h2 {
+    color: #ff9e9e;
+}
+
+.modal-result p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin: 0 0 16px;
+}
+
+.result-img {
+    max-width: 100%;
+    max-height: 240px;
+    border-radius: 12px;
+    border: 3px solid #c9a64c;
+    margin-top: 10px;
+    object-fit: cover;
+}
+
+.result-extra {
+    margin-top: 15px;
+    padding: 12px;
+    border: 2px dashed #ffe9a2;
+    border-radius: 10px;
+    background: rgba(255, 233, 162, 0.12);
+    font-weight: bold;
+    color: #ffe9a2;
+}
+
+/* =========================================
+   ESCENA MÁQUINA DEL TIEMPO (DÍA 1)
+   ========================================= */
+
+.tm-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.tm-flash {
+    position: absolute;
+    inset: -40px;
+    background: radial-gradient(circle, #ffffff 0%, #8ffcff 45%, transparent 75%);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 20;
+}
+
+.tm-flash.active {
+    animation: temporalFlash 0.75s ease-out forwards;
+}
+
+.tm-machine-wrapper {
+    position: relative;
+    width: 190px;
+    height: 190px;
+    margin: 8px auto 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tm-vortex {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(
+        from 0deg,
+        transparent,
+        rgba(108, 229, 232, 0.45),
+        rgba(255, 233, 162, 0.55),
+        transparent
+    );
+    filter: blur(4px);
+    animation: spinVortex 1.4s linear infinite;
+}
+
+.tm-machine {
+    position: relative;
+    width: 136px;
+    height: 152px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.tm-machine.traveling {
+    animation: tmTravelMove 0.45s ease-in-out infinite alternate;
+}
+
+.tm-machine.arrived {
+    animation: tmLand 0.5s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+}
+
+.tm-antenna {
+    width: 6px;
+    height: 18px;
+    background: #c9a64c;
+    position: relative;
+}
+
+.tm-antenna::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #7ef9ff;
+    box-shadow: 0 0 14px #7ef9ff, 0 0 24px #ffffff;
+    animation: pulseBeacon 0.4s infinite alternate;
+}
+
+.tm-dome {
+    width: 84px;
+    height: 44px;
+    border-radius: 50px 50px 8px 8px;
+    border: 3px solid #c9a64c;
+    background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.7), rgba(108, 229, 232, 0.35));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.6);
+}
+
+.tm-body {
+    width: 126px;
+    height: 76px;
+    border-radius: 18px;
+    border: 3px solid #e6c56b;
+    background: linear-gradient(145deg, #8d2938, #4b121b);
+    box-shadow:
+        inset 0 0 12px rgba(0, 0, 0, 0.65),
+        0 8px 18px rgba(0, 0, 0, 0.7);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 6px;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.tm-display {
+    width: 92%;
+    padding: 4px 0;
+    border-radius: 6px;
+    background: #08181c;
+    border: 2px solid #6ce5e8;
+    color: #7ef9ff;
+    font-family: "Courier New", monospace;
+    font-weight: bold;
+    font-size: 1.05rem;
+    letter-spacing: 2px;
+    text-shadow: 0 0 8px #7ef9ff;
+}
+
+.tm-gear {
+    position: absolute;
+    top: 22px;
+    font-size: 1.35rem;
+    animation: spinVortex 1.2s linear infinite;
+}
+
+.tm-gear-left {
+    left: -18px;
+}
+
+.tm-gear-right {
+    right: -18px;
+    animation-direction: reverse;
+}
+
+.tm-slot {
+    width: 82%;
+    height: 8px;
+    border-radius: 4px;
+    background: #140507;
+    border: 1px solid #c9a64c;
+    box-shadow: inset 0 2px 4px black;
+}
+
+.tm-thrusters {
+    display: flex;
+    gap: 28px;
+    margin-top: -2px;
+}
+
+.tm-flame {
+    width: 16px;
+    height: 22px;
+    border-radius: 0 0 50% 50%;
+    background: linear-gradient(to bottom, #ffffff, #7ef9ff, transparent);
+    animation: thrusterFlame 0.2s infinite alternate;
+}
+
+.tm-status {
+    font-size: 1rem;
+    color: #9bf6ff;
+    margin: 4px 0 10px;
+    min-height: 1.4em;
+    font-style: italic;
+}
+
+.tm-delivery {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: polaroidEject 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.polaroid-frame {
+    background: #fffdf7;
+    padding: 12px 12px 18px;
+    border-radius: 6px;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.75);
+    transform: rotate(-2deg);
+    max-width: 270px;
+    width: 85%;
+    margin: 4px auto 16px;
+    color: #24140c;
+    transition: transform 0.3s ease;
+}
+
+.polaroid-frame:hover {
+    transform: rotate(0deg) scale(1.03);
+}
+
+.polaroid-frame img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 3px;
+    display: block;
+    background: #e9dec9;
+}
+
+.polaroid-caption {
+    margin-top: 10px;
+    font-family: "Georgia", cursive, serif;
+    font-size: 0.98rem;
+    font-weight: bold;
+    color: #3a1d14;
+}
+
+.tm-delivery h2 {
+    margin: 4px 0 10px;
+    color: #ffe9a2;
+    font-size: 1.55rem;
+}
+
+.tm-delivery p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin: 0 0 12px;
+    color: #fff7e8;
+}
+
+.tm-replay-btn {
+    margin-top: 12px;
+    padding: 7px 15px;
+    border-radius: 999px;
+    border: 1px solid #6ce5e8;
+    background: rgba(108, 229, 232, 0.14);
+    color: #9bf6ff;
+    font-family: Georgia, serif;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.tm-replay-btn:hover {
+    background: rgba(108, 229, 232, 0.28);
+    transform: scale(1.04);
+}
+
+/* =========================================
+   ESCENA TOCADISCOS VINTAGE (DÍA 2)
+   ========================================= */
+
+.tt-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.tt-player {
+    position: relative;
+    width: 275px;
+    height: 200px;
+    margin: 8px auto 12px;
+    border-radius: 16px;
+    border: 4px solid #c9a64c;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.15) 0px,
+            rgba(0, 0, 0, 0.15) 2px,
+            transparent 2px,
+            transparent 7px
+        ),
+        linear-gradient(135deg, #7c3222, #4a1912);
+    box-shadow:
+        inset 0 0 18px rgba(0, 0, 0, 0.7),
+        0 14px 28px rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    padding: 14px;
+    box-sizing: border-box;
+}
+
+.tt-eject-slot {
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 170px;
+    height: 8px;
+    background: #140505;
+    border: 1px solid #c9a64c;
+    border-radius: 4px;
+}
+
+.tt-platter {
+    position: relative;
+    width: 162px;
+    height: 162px;
+    border-radius: 50%;
+    background: #2b2625;
+    border: 3px solid #b5923e;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tt-vinyl {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background:
+        conic-gradient(
+            from 35deg,
+            transparent 0deg,
+            rgba(255, 255, 255, 0.16) 25deg,
+            transparent 55deg,
+            transparent 180deg,
+            rgba(255, 255, 255, 0.14) 205deg,
+            transparent 235deg
+        ),
+        repeating-radial-gradient(
+            circle at center,
+            #111111 0px,
+            #111111 3px,
+            #242424 4px,
+            #141414 5px
+        );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 0 8px #000;
+}
+
+.tt-vinyl.spinning {
+    animation: spinVinyl 2.6s linear infinite;
+}
+
+.tt-vinyl-label {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffe9a2, #c9a64c);
+    border: 2px solid #8d2938;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: #5e1824;
+    font-weight: bold;
+    position: relative;
+}
+
+.tt-spindle {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #e6e6e6;
+    border: 1px solid #444;
+}
+
+.tt-tonearm-base {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffe9a2, #8d7133);
+    border: 2px solid #3a230b;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.7);
+    z-index: 4;
+}
+
+.tt-tonearm {
+    position: absolute;
+    top: 13px;
+    left: 11px;
+    width: 7px;
+    height: 112px;
+    background: linear-gradient(90deg, #b8b8b8, #ffffff, #8c8c8c);
+    border-radius: 4px;
+    transform-origin: top center;
+    transform: rotate(-16deg);
+    transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.6);
+}
+
+.tt-tonearm::after {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: -4px;
+    width: 15px;
+    height: 22px;
+    border-radius: 3px;
+    background: #8d2938;
+    border: 1px solid #ffe9a2;
+    transform: rotate(18deg);
+}
+
+.tt-tonearm.playing {
+    transform: rotate(24deg);
+}
+
+.tt-led {
+    position: absolute;
+    bottom: 18px;
+    right: 24px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #4a1a1a;
+    border: 1px solid #c9a64c;
+    transition: background 0.3s, box-shadow 0.3s;
+}
+
+.tt-led.on {
+    background: #6bff95;
+    box-shadow: 0 0 10px #6bff95, 0 0 18px #6bff95;
+}
+
+.tt-notes {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 6;
+}
+
+.tt-note {
+    position: absolute;
+    left: 95px;
+    top: 75px;
+    font-size: 1.4rem;
+    opacity: 0;
+}
+
+.tt-notes.active .tt-note-1 {
+    animation: floatNote 2.2s ease-out infinite;
+}
+
+.tt-notes.active .tt-note-2 {
+    animation: floatNote 2.2s ease-out 0.75s infinite;
+}
+
+.tt-notes.active .tt-note-3 {
+    animation: floatNote 2.2s ease-out 1.5s infinite;
+}
+
+.tt-status {
+    font-size: 0.98rem;
+    color: #ffe9a2;
+    margin: 4px 0 12px;
+    font-style: italic;
+}
+
+.tt-delivery {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: sleeveDeliver 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.vinyl-sleeve-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 92%;
+    max-width: 390px;
+    padding: 12px 14px;
+    margin: 4px auto 14px;
+    border-radius: 12px;
+    border: 2px solid #e6c56b;
+    background: linear-gradient(135deg, rgba(141, 41, 56, 0.85), rgba(45, 9, 16, 0.95));
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.7);
+    text-align: left;
+}
+
+.sleeve-cover {
+    position: relative;
+    width: 66px;
+    height: 66px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    border: 2px solid #ffe9a2;
+    background: linear-gradient(135deg, #ffe9a2, #c9a64c);
+    color: #3a1410;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.sleeve-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.sleeve-song {
+    font-weight: bold;
+    font-size: 1.05rem;
+    color: #ffe9a2;
+    margin-bottom: 3px;
+}
+
+.sleeve-artist {
+    font-size: 0.88rem;
+    color: #f3d6c6;
+}
+
+.tt-btn {
+    margin-top: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid #ffe9a2;
+    background: rgba(255, 233, 162, 0.16);
+    color: #ffe9a2;
+    font-family: Georgia, serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.tt-btn:hover {
+    background: rgba(255, 233, 162, 0.3);
+    transform: scale(1.04);
+}
+
+.tt-delivery h2 {
+    margin: 4px 0 10px;
+    color: #ffe9a2;
+    font-size: 1.55rem;
+}
+
+.tt-delivery p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin: 0 0 12px;
+    color: #fff7e8;
+}
+
+/* =========================================
+   ESCENA PREGUNTA Y PUZZLE 4x4 (DÍA 3)
+   ========================================= */
+
+.pz-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.pz-question-box {
+    padding: 10px 6px 6px;
+    animation: popIn 0.35s ease;
+}
+
+.pz-question-emoji {
+    font-size: 3.6rem;
+    margin-bottom: 8px;
+}
+
+.pz-question-box h2 {
+    margin: 6px 0 10px;
+    color: #ffe9a2;
+    font-size: 1.8rem;
+}
+
+.pz-question-box p {
+    font-size: 1.05rem;
+    color: #f6dec8;
+    margin: 0 0 22px;
+}
+
+.pz-btn-group {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.pz-choice-btn {
+    padding: 12px 30px;
+    border-radius: 999px;
+    font-family: Georgia, serif;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.pz-btn-yes {
+    border: 2px solid #ffe9a2;
+    background: linear-gradient(135deg, #ffe9a2, #c9a64c);
+    color: #24140c;
+    box-shadow: 0 6px 16px rgba(255, 233, 162, 0.35);
+}
+
+.pz-btn-yes:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 8px 22px rgba(255, 233, 162, 0.55);
+}
+
+.pz-btn-no {
+    border: 2px solid #d36b75;
+    background: rgba(141, 41, 56, 0.45);
+    color: #fff7e8;
+}
+
+.pz-btn-no:hover {
+    transform: translateY(-2px) scale(1.05);
+    background: rgba(141, 41, 56, 0.75);
+}
+
+/* Pantalla si responde NO */
+.pz-wait-box {
+    padding: 12px 6px;
+    animation: popIn 0.35s ease;
+}
+
+.pz-wait-emoji {
+    font-size: 3.8rem;
+    margin-bottom: 10px;
+}
+
+.pz-wait-box h2 {
+    margin: 4px 0 12px;
+    color: #ff9e9e;
+    font-size: 1.65rem;
+}
+
+.pz-wait-box p {
+    font-size: 1.08rem;
+    line-height: 1.6;
+    margin: 0 0 14px;
+    color: #fff7e8;
+}
+
+/* Tablero del rompecabezas 4x4 */
+.pz-game-box {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeIn 0.35s ease;
+}
+
+.pz-instructions {
+    font-size: 0.98rem;
+    color: #ffe9a2;
+    margin: 2px 0 12px;
+}
+
+.pz-board {
+    width: 100%;
+    max-width: 310px;
+    aspect-ratio: 1 / 1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: 4px;
+    padding: 8px;
+    border-radius: 14px;
+    border: 3px solid #c9a64c;
+    background: #1b0907;
+    box-shadow:
+        inset 0 0 15px rgba(0, 0, 0, 0.8),
+        0 12px 26px rgba(0, 0, 0, 0.75);
+    transition: gap 0.45s ease, box-shadow 0.45s ease, border-color 0.45s ease;
+    box-sizing: border-box;
+}
+
+.pz-board.solved {
+    gap: 0px;
+    border-color: #6bff95;
+    box-shadow:
+        0 0 28px rgba(255, 233, 162, 0.7),
+        0 12px 28px rgba(0, 0, 0, 0.85);
+}
+
+.pz-tile {
+    width: 100%;
+    height: 100%;
+    border-radius: 6px;
+    background-size: 400% 400%;
+    background-repeat: no-repeat;
+    cursor: pointer;
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 233, 162, 0.35),
+        0 3px 6px rgba(0, 0, 0, 0.55);
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.4s ease, box-shadow 0.4s ease;
+    user-select: none;
+}
+
+.pz-tile:hover {
+    filter: brightness(1.08);
+}
+
+.pz-board.solved .pz-tile {
+    border-radius: 0;
+    box-shadow: none;
+    cursor: default;
+}
+
+.pz-solved-reward {
+    width: 100%;
+    margin-top: 16px;
+    animation: polaroidEject 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.pz-solved-reward h2 {
+    margin: 4px 0 10px;
+    color: #ffe9a2;
+    font-size: 1.55rem;
+}
+
+.pz-solved-reward p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin: 0 0 12px;
+    color: #fff7e8;
+}
+
+/* KEYFRAMES */
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes popIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes bounceGift {
+    from { transform: translateY(0) rotate(-6deg); }
+    to { transform: translateY(-12px) rotate(6deg); }
+}
+
+@keyframes shakeHard {
+    0%, 100% { transform: translateX(0); }
+    15% { transform: translateX(-10px) rotate(-2deg); }
+    30% { transform: translateX(10px) rotate(2deg); }
+    45% { transform: translateX(-8px) rotate(-1deg); }
+    60% { transform: translateX(8px) rotate(1deg); }
+    75% { transform: translateX(-4px); }
+}
+
+.shake-animation {
+    animation: shakeHard 0.45s ease;
+}
+
+@keyframes spinVortex {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes spinVinyl {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes floatNote {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0.7) rotate(-10deg);
+    }
+    25% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-28px, -75px) scale(1.25) rotate(18deg);
+    }
+}
+
+@keyframes sleeveDeliver {
+    0% {
+        opacity: 0;
+        transform: translateY(-28px) scale(0.85);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes tmTravelMove {
+    0% {
+        transform: translate(-12px, -6px) rotate(-7deg) scale(0.96);
+    }
+    50% {
+        transform: translate(0px, 7px) rotate(0deg) scale(1.03);
+    }
+    100% {
+        transform: translate(12px, -8px) rotate(7deg) scale(0.98);
+    }
+}
+
+@keyframes tmLand {
+    0% { transform: scale(1.12); }
+    60% { transform: scale(0.95); }
+    100% { transform: scale(1); }
+}
+
+@keyframes pulseBeacon {
+    from { transform: translateX(-50%) scale(0.85); opacity: 0.7; }
+    to { transform: translateX(-50%) scale(1.25); opacity: 1; }
+}
+
+@keyframes thrusterFlame {
+    from { transform: scaleY(0.75); opacity: 0.8; }
+    to { transform: scaleY(1.3); opacity: 1; }
+}
+
+@keyframes temporalFlash {
+    0% { opacity: 0.95; }
+    100% { opacity: 0; }
+}
+
+@keyframes polaroidEject {
+    0% {
+        opacity: 0;
+        transform: translateY(-45px) scale(0.55);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+    .calendar-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 15px;
+    }
+}
+
+@media (max-width: 500px) {
+    .calendar-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+    }
+}
+/* =========================================
+   ESCENA AHORCADO (DÍA 5)
+   ========================================= */
+
+.hg-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.modal-box.is-hangman {
+    border-color: #a8a8a8;
+    background: radial-gradient(circle at center, #353b48 0%, #2f3640 50%, #192a3b 100%);
+    box-shadow:
+        inset 0 0 20px rgba(255, 255, 255, 0.05),
+        0 20px 50px rgba(0, 0, 0, 0.9);
+}
+
+.hg-header {
+    text-align: center;
+    margin-bottom: 20px;
+    animation: fadeIn 0.4s ease;
+}
+
+.hg-header h2 {
+    color: #f5f6fa;
+    font-size: 1.8rem;
+    margin: 0 0 8px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.hg-header p {
+    color: #7f8fa6;
+    font-size: 1.05rem;
+    margin: 0;
+}
+
+/* Dibujo del ahorcado */
+.hg-drawing-container {
+    height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+    font-size: 6rem; /* Emoji de base */
+    transition: transform 0.3s;
+}
+
+.hg-drawing-container.wobble {
+    animation: shakeHard 0.4s ease;
+}
+
+/* Palabra a adivinar */
+.hg-word-container {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.hg-letter-box {
+    width: 40px;
+    height: 50px;
+    border-bottom: 4px solid #f5f6fa;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #f5f6fa;
+    padding-bottom: 4px;
+    text-transform: uppercase;
+}
+
+/* Teclado virtual */
+.hg-keyboard {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    max-width: 400px;
+}
+
+.hg-key {
+    background: #7f8fa6;
+    border: none;
+    border-radius: 6px;
+    color: #2f3640;
+    font-size: 1.1rem;
+    font-weight: bold;
+    width: 38px;
+    height: 44px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+    text-transform: uppercase;
+}
+
+.hg-key:not(:disabled):hover {
+    background: #f5f6fa;
+    transform: translateY(-2px);
+}
+
+.hg-key:disabled {
+    background: #353b48;
+    color: #7f8fa6;
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.hg-key.correct {
+    background: #4cd137;
+    color: #fff;
+    opacity: 1;
+}
+
+.hg-key.wrong {
+    background: #e84118;
+    color: #fff;
+    opacity: 0.8;
+}
+
+/* Botón de reinicio si pierde */
+.hg-restart-btn {
+    margin-top: 20px;
+    padding: 10px 24px;
+    border-radius: 999px;
+    background: #e84118;
+    color: #fff;
+    border: none;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.hg-restart-btn:hover {
+    background: #c23616;
+    transform: scale(1.05);
+}
+
+/* --- Escena posterior: Pregunta y Resolución --- */
+.hg-question-stage {
+    text-align: center;
+    animation: popIn 0.4s ease;
+}
+
+.hg-question-stage h3 {
+    font-size: 2rem;
+    color: #ffe9a2;
+    margin-bottom: 25px;
+}
+
+.hg-options {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.hg-opt-btn {
+    padding: 12px 30px;
+    border-radius: 999px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.2s;
+}
+
+.hg-opt-yes {
+    background: #4cd137;
+    color: #fff;
+}
+.hg-opt-no {
+    background: #e84118;
+    color: #fff;
+}
+
+.hg-opt-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+}
+
+.hg-result {
+    margin-top: 25px;
+    animation: fadeIn 0.4s ease;
+}
+
+.hg-result h4 {
+    font-size: 1.6rem;
+    color: #f5f6fa;
+    margin: 0 0 15px;
+}
+
+.hg-result img {
+    max-width: 100%;
+    max-height: 250px;
+    border-radius: 12px;
+    border: 3px solid #ffe9a2;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+/* =========================================
+   ESCENA QUIZ Y ESCAPADA NATURAL (DÍA 6)
+   ========================================= */
+
+.modal-box.is-quiz {
+    border-color: #6ee7b7;
+    background: radial-gradient(circle at top, #134e3a 0%, #0d2b22 65%, #071914 100%);
+    box-shadow:
+        inset 0 0 28px rgba(110, 231, 183, 0.2),
+        0 0 40px rgba(110, 231, 183, 0.28),
+        0 20px 50px rgba(0, 0, 0, 0.9);
+}
+
+.qz-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    animation: fadeIn 0.35s ease;
+}
+
+.qz-photo-frame {
+    position: relative;
+    width: 100%;
+    max-width: 390px;
+    border-radius: 14px;
+    border: 3px solid #6ee7b7;
+    overflow: hidden;
+    margin: 4px auto 14px;
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.75);
+    background: #0a221b;
+}
+
+.qz-photo-frame img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.qz-photo-frame:hover img {
+    transform: scale(1.04);
+}
+
+.qz-photo-tag {
+    position: absolute;
+    bottom: 8px;
+    right: 10px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(7, 25, 20, 0.82);
+    border: 1px solid #6ee7b7;
+    color: #a7f3d0;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.qz-question {
+    margin: 2px 0 14px;
+    color: #ffe9a2;
+    font-size: 1.32rem;
+    line-height: 1.4;
+}
+
+.qz-options {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.qz-option-btn {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 2px solid rgba(110, 231, 183, 0.45);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff7e8;
+    font-family: Georgia, serif;
+    font-size: 1rem;
+    font-weight: bold;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s, border-color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.qz-option-btn:not(:disabled):hover {
+    background: rgba(110, 231, 183, 0.2);
+    border-color: #6ee7b7;
+    transform: translateX(4px);
+}
+
+.qz-option-btn.wrong {
+    border-color: #f87171;
+    background: rgba(220, 38, 38, 0.28);
+    color: #fecaca;
+    cursor: not-allowed;
+    animation: shakeHard 0.4s ease;
+}
+
+.qz-option-btn.correct {
+    border-color: #34d399;
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #ffffff;
+    box-shadow: 0 0 18px rgba(52, 211, 153, 0.55);
+}
+
+.qz-feedback {
+    min-height: 1.4em;
+    margin: 12px 0 4px;
+    font-size: 0.96rem;
+    font-style: italic;
+    color: #fde68a;
+}
+
+.qz-reward {
+    width: 100%;
+    margin-top: 12px;
+    padding-top: 14px;
+    border-top: 1px dashed rgba(110, 231, 183, 0.45);
+    animation: polaroidEject 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.qz-reward h2 {
+    margin: 0 0 10px;
+    color: #6ee7b7;
+    font-size: 1.55rem;
+}
+
+.qz-reward p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin: 0 0 12px;
+    color: #fff7e8;
+}/* =========================================
+   ESCENA DOBLE JUEGO DE PALABRAS (DÍA 12)
+   ========================================= */
+
+.modal-box.is-double-game {
+    border-color: #93c5fd;
+    background: radial-gradient(circle at top, #1e3a5f 0%, #2a183b 60%, #140b1f 100%);
+    box-shadow:
+        inset 0 0 28px rgba(147, 197, 253, 0.22),
+        0 0 40px rgba(147, 197, 253, 0.28),
+        0 20px 50px rgba(0, 0, 0, 0.9);
+}
+
+.dg-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    animation: fadeIn 0.35s ease;
+}
+
+/* Indicador de progreso de los 2 juegos */
+.dg-steps {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin: 2px 0 12px;
+    flex-wrap: wrap;
+}
+
+.dg-step-pill {
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: bold;
+    border: 1px solid rgba(255, 233, 162, 0.35);
+    background: rgba(255, 255, 255, 0.07);
+    color: #cbd5e1;
+}
+
+.dg-step-pill.active {
+    border-color: #fde047;
+    background: rgba(253, 224, 71, 0.2);
+    color: #fef08a;
+}
+
+.dg-step-pill.done {
+    border-color: #34d399;
+    background: rgba(16, 185, 129, 0.25);
+    color: #a7f3d0;
+}
+
+.dg-game-panel {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.dg-game-panel h2 {
+    margin: 0 0 6px;
+    color: #ffe9a2;
+    font-size: 1.45rem;
+}
+
+.dg-hint {
+    font-size: 0.95rem;
+    color: #e2e8f0;
+    margin: 0 0 12px;
+    line-height: 1.4;
+}
+
+/* --- JUEGO 1: MINI-WORDLE (GOFRE) --- */
+.dg-wordle-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.dg-w-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+}
+
+.dg-w-cell {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    border: 2px solid rgba(255, 233, 162, 0.35);
+    background: rgba(15, 23, 42, 0.65);
+    color: #ffffff;
+    font-size: 1.35rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+    transition: transform 0.2s, background 0.3s, border-color 0.3s;
+}
+
+.dg-w-cell.filled {
+    border-color: #ffe9a2;
+    transform: scale(1.04);
+}
+
+.dg-w-cell.correct {
+    background: #16a34a;
+    border-color: #4ade80;
+    color: #ffffff;
+}
+
+.dg-w-cell.present {
+    background: #ca8a04;
+    border-color: #facc15;
+    color: #ffffff;
+}
+
+.dg-w-cell.absent {
+    background: #334155;
+    border-color: #475569;
+    color: #94a3b8;
+}
+
+.dg-wordle-kb {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+    max-width: 420px;
+}
+
+.dg-kb-row {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+}
+
+.dg-kb-btn {
+    flex: 1;
+    max-width: 36px;
+    height: 38px;
+    border: none;
+    border-radius: 6px;
+    background: #cbd5e1;
+    color: #0f172a;
+    font-family: Georgia, serif;
+    font-size: 0.92rem;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.15s, background 0.2s;
+}
+
+.dg-kb-btn.wide {
+    max-width: 56px;
+    font-size: 0.85rem;
+    background: #fde047;
+}
+
+.dg-kb-btn:hover {
+    transform: translateY(-2px);
+}
+
+.dg-kb-btn.correct {
+    background: #16a34a;
+    color: #ffffff;
+}
+
+.dg-kb-btn.present {
+    background: #ca8a04;
+    color: #ffffff;
+}
+
+.dg-kb-btn.absent {
+    background: #334155;
+    color: #94a3b8;
+}
+
+/* --- JUEGO 2: SOPA DE LETRAS (PATINAJE) --- */
+.dg-ws-slots {
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.dg-ws-slot {
+    width: 30px;
+    height: 36px;
+    border-bottom: 3px solid #93c5fd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #fde047;
+}
+
+.dg-ws-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 4px;
+    width: 100%;
+    max-width: 330px;
+    aspect-ratio: 1 / 1;
+    padding: 8px;
+    border-radius: 12px;
+    border: 2px solid #93c5fd;
+    background: rgba(15, 23, 42, 0.85);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
+    user-select: none;
+    touch-action: none;
+    box-sizing: border-box;
+}
+
+.dg-ws-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #f8fafc;
+    font-size: 1.05rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s, color 0.2s;
+}
+
+.dg-ws-cell:hover {
+    background: rgba(147, 197, 253, 0.25);
+}
+
+.dg-ws-cell.selected {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #ffffff;
+    transform: scale(1.06);
+    box-shadow: 0 0 10px rgba(52, 211, 153, 0.55);
+}
+
+.dg-ws-cell.wrong-flash {
+    background: rgba(239, 68, 68, 0.55);
+    animation: shakeHard 0.3s ease;
+}
+
+.dg-feedback {
+    min-height: 1.4em;
+    margin: 10px 0 4px;
+    font-size: 0.94rem;
+    font-style: italic;
+    color: #fde047;
+}
+
+/* --- PANTALLA FINAL AL DESCUBRIR AMBAS PALABRAS --- */
+.dg-reveal {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: polaroidEject 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.dg-photo-frame {
+    width: 100%;
+    max-width: 360px;
+    border-radius: 14px;
+    border: 3px solid #ffe9a2;
+    overflow: hidden;
+    margin: 6px auto 14px;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.8);
+    background: #1e293b;
+}
+
+.dg-photo-frame img {
+    width: 100%;
+    max-height: 245px;
+    object-fit: cover;
+    display: block;
+}
+
+.dg-reveal h2 {
+    margin: 4px 0 10px;
+    color: #ffe9a2;
+    font-size: 1.55rem;
+}
+
+.dg-reveal p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin: 0 0 12px;
+    color: #fff7e8;
+}
+/* =========================================
+   ESCENA DÍA DE LAS VELITAS EN COLOMBIA (DÍA 7)
+   ========================================= */
+
+.modal-box.is-velitas {
+    border-color: #fbbf24;
+    background: radial-gradient(circle at top, #3b1d14 0%, #1c0c18 62%, #0d060c 100%);
+    box-shadow:
+        inset 0 0 32px rgba(251, 191, 36, 0.22),
+        0 0 42px rgba(245, 158, 11, 0.32),
+        0 20px 50px rgba(0, 0, 0, 0.9);
+}
+
+.vl-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    animation: fadeIn 0.35s ease;
+}
+
+.vl-header h2 {
+    margin: 4px 0 6px;
+    color: #fde68a;
+    font-size: 1.55rem;
+}
+
+.vl-subtitle {
+    font-size: 0.96rem;
+    color: #f3e8d2;
+    margin: 0 0 10px;
+    line-height: 1.4;
+}
+
+.vl-round-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(251, 191, 36, 0.16);
+    border: 1px solid #fbbf24;
+    color: #fde68a;
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+/* Escenario circular con la vela central y los 7 farolitos alrededor */
+.vl-arena {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    margin: 4px auto 12px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(251, 191, 36, 0.08) 0%, transparent 70%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Vela central */
+.vl-candle-wrap {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 3;
+}
+
+.vl-glow {
+    position: absolute;
+    top: -38px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(254, 240, 138, 0.75) 0%, rgba(245, 158, 11, 0.25) 45%, transparent 72%);
+    opacity: 0;
+    transform: scale(0.5);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    pointer-events: none;
+}
+
+.vl-candle-wrap.lit .vl-glow {
+    opacity: 1;
+    transform: scale(1.25);
+    animation: candleGlowPulse 1.8s ease-in-out infinite alternate;
+}
+
+.vl-flame {
+    width: 22px;
+    height: 36px;
+    border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+    background: radial-gradient(circle at 50% 75%, #ffffff 0%, #fef08a 40%, #f59e0b 80%, #ea580c 100%);
+    box-shadow:
+        0 0 16px #fde047,
+        0 0 32px #f59e0b;
+    opacity: 0;
+    transform: scale(0.1) translateY(10px);
+    transform-origin: bottom center;
+    transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    margin-bottom: -2px;
+}
+
+.vl-candle-wrap.lit .vl-flame {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    animation: flameFlicker 0.65s ease-in-out infinite alternate;
+}
+
+.vl-wick {
+    width: 3px;
+    height: 10px;
+    background: #292524;
+    border-radius: 2px;
+}
+
+.vl-wax {
+    width: 46px;
+    height: 82px;
+    border-radius: 8px 8px 10px 10px;
+    background: linear-gradient(90deg, #e7d7c1 0%, #fffbeb 45%, #d6c2a8 100%);
+    border: 2px solid #c9a64c;
+    box-shadow:
+        inset 0 8px 12px rgba(255, 255, 255, 0.7),
+        0 8px 16px rgba(0, 0, 0, 0.65);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Bandera de Colombia sutil en la cinta de la vela */
+.vl-wax::after {
+    content: "";
+    position: absolute;
+    bottom: 14px;
+    left: 0;
+    right: 0;
+    height: 12px;
+    background: linear-gradient(
+        to bottom,
+        #facc15 0%,
+        #facc15 50%,
+        #2563eb 50%,
+        #2563eb 75%,
+        #dc2626 75%,
+        #dc2626 100%
+    );
+    opacity: 0.9;
+}
+
+.vl-holder {
+    width: 64px;
+    height: 10px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #8d7133, #ffe9a2, #8d7133);
+    margin-top: -2px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+}
+
+/* Los 7 farolitos interactivos alrededor */
+.vl-lantern {
+    position: absolute;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 2px solid rgba(251, 191, 36, 0.45);
+    background: rgba(30, 16, 24, 0.85);
+    color: #fde68a;
+    font-size: 1.35rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+    transition: transform 0.2s, background 0.25s, box-shadow 0.25s, border-color 0.25s;
+    user-select: none;
+}
+
+.vl-lantern:hover:not(:disabled) {
+    transform: scale(1.12);
+    border-color: #fde047;
+}
+
+.vl-lantern:disabled {
+    cursor: default;
+}
+
+.vl-lantern.spark {
+    background: radial-gradient(circle, #fef08a 0%, #f59e0b 75%);
+    border-color: #ffffff;
+    transform: scale(1.22);
+    box-shadow:
+        0 0 18px #fde047,
+        0 0 32px #f59e0b;
+}
+
+.vl-lantern.all-lit {
+    background: radial-gradient(circle, #fde68a 0%, #d97706 85%);
+    border-color: #fef08a;
+    box-shadow: 0 0 14px rgba(253, 224, 71, 0.7);
+}
+
+.vl-lantern.wrong {
+    background: rgba(220, 38, 38, 0.55);
+    border-color: #f87171;
+    animation: shakeHard 0.35s ease;
+}
+
+.vl-feedback {
+    min-height: 1.5em;
+    margin: 4px 0 8px;
+    font-size: 0.98rem;
+    font-style: italic;
+    color: #fde68a;
+}
+
+/* Revelación final al encender la vela */
+.vl-reveal {
+    width: 100%;
+    margin-top: 8px;
+    padding-top: 12px;
+    border-top: 1px dashed rgba(251, 191, 36, 0.45);
+    animation: polaroidEject 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.vl-reveal h2 {
+    margin: 0 0 10px;
+    color: #fde047;
+    font-size: 1.55rem;
+}
+
+.vl-reveal p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin: 0 0 12px;
+    color: #fff7e8;
+}
+
+.vl-clue-box {
+    margin-top: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 2px solid #fde047;
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(217, 119, 6, 0.18));
+    color: #fef08a;
+    font-size: 1.12rem;
+    font-weight: bold;
+    box-shadow: 0 0 20px rgba(251, 191, 36, 0.25);
+}
+
+@keyframes flameFlicker {
+    0% {
+        transform: scale(1, 1) rotate(-2deg);
+    }
+    50% {
+        transform: scale(0.95, 1.07) rotate(2deg);
+    }
+    100% {
+        transform: scale(1.04, 0.96) rotate(-1deg);
+    }
+}
+
+@keyframes candleGlowPulse {
+    from {
+        opacity: 0.75;
+        transform: scale(1.15);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.38);
+    }
+}
+/* =========================================
+   ESCENA HAPPY HIPPO - ESCONDER LA PALABRA (DÍA 8)
+   ========================================= */
+
+.modal-box.is-hippo {
+    border-color: #d97706;
+    background: radial-gradient(circle at top, #5c3317 0%, #361b0c 60%, #1c0d06 100%);
+    box-shadow:
+        inset 0 0 30px rgba(245, 158, 11, 0.22),
+        0 0 42px rgba(217, 119, 6, 0.32),
+        0 20px 50px rgba(0, 0, 0, 0.9);
+}
+
+.hh-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    animation: fadeIn 0.35s ease;
+}
+
+.hh-stage h2 {
+    margin: 4px 0 6px;
+    color: #fde68a;
+    font-size: 1.5rem;
+}
+
+.hh-subtitle {
+    font-size: 0.95rem;
+    color: #f5deb3;
+    margin: 0 0 12px;
+    line-height: 1.4;
+}
+
+/* Huecos de la palabra escondida (AVELLANA) */
+.hh-word-slots {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.hh-slot {
+    width: 32px;
+    height: 40px;
+    border-radius: 8px;
+    border: 2px solid #d97706;
+    background: rgba(255, 251, 235, 0.12);
+    color: #fde047;
+    font-size: 1.3rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.25s, background 0.25s, border-color 0.25s;
+}
+
+.hh-slot.revealed {
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    border-color: #ffffff;
+    color: #451a03;
+    transform: scale(1.06);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+}
+
+/* Tablero 3x3 de hipopótamos de barquillo */
+.hh-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    width: 100%;
+    max-width: 285px;
+    margin: 2px auto 10px;
+    perspective: 800px;
+}
+
+.hh-card {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 14px;
+    border: 3px solid #d97706;
+    background: linear-gradient(145deg, #f3d5a5, #c9935b);
+    box-shadow:
+        inset 0 0 10px rgba(255, 255, 255, 0.45),
+        0 6px 14px rgba(0, 0, 0, 0.65);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s, border-color 0.3s;
+}
+
+.hh-card:hover:not(.flipped) {
+    transform: translateY(-4px) scale(1.04);
+    border-color: #fde047;
+}
+
+.hh-card-icon {
+    font-size: 2.2rem;
+    line-height: 1;
+}
+
+.hh-card-label {
+    font-size: 0.7rem;
+    font-weight: bold;
+    color: #5c3317;
+    margin-top: 3px;
+    letter-spacing: 0.5px;
+}
+
+.hh-card.flipped {
+    background: radial-gradient(circle, #fffbeb 0%, #fde68a 100%);
+    border-color: #34d399;
+    cursor: default;
+    transform: rotateY(360deg);
+}
+
+.hh-card.flipped.decoy {
+    background: linear-gradient(145deg, #4a2511, #2b1307);
+    border-color: #92400e;
+}
+
+.hh-revealed-letter {
+    font-size: 1.9rem;
+    font-weight: bold;
+    color: #451a03;
+}
+
+.hh-feedback {
+    min-height: 1.4em;
+    margin: 6px 0 6px;
+    font-size: 0.95rem;
+    font-style: italic;
+    color: #fde68a;
+}
+
+/* Pantalla final del gofre con Happy Hippo */
+.hh-reveal {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 6px;
+    animation: polaroidEject 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hh-art-frame {
+    width: 100%;
+    max-width: 340px;
+    border-radius: 14px;
+    border: 3px solid #fde68a;
+    overflow: hidden;
+    margin: 4px auto 14px;
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.75);
+}
+
+.hh-art-frame img {
+    width: 100%;
+    max-height: 205px;
+    object-fit: cover;
+    display: block;
+}
+
+.hh-reveal h2 {
+    margin: 2px 0 10px;
+    color: #fde047;
+    font-size: 1.5rem;
+}
+
+.hh-reveal p {
+    font-size: 1.08rem;
+    line-height: 1.6;
+    margin: 0 0 12px;
+    color: #fff7e8;
+}
+/* =========================================
+   ESCENA CONSOLA Y TELEVISIÓN GRANDE (DÍA 9)
+   ========================================= */
+
+.modal-box.is-console-tv {
+    max-width: 620px;
+    border-color: #60a5fa;
+    background: radial-gradient(circle at top, #172554 0%, #0f172a 62%, #060a14 100%);
+    box-shadow:
+        inset 0 0 32px rgba(96, 165, 250, 0.22),
+        0 0 45px rgba(59, 130, 246, 0.35),
+        0 20px 50px rgba(0, 0, 0, 0.92);
+}
+
+.ct-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    animation: fadeIn 0.35s ease;
+}
+
+/* Televisión panorámica grande */
+.ct-tv-set {
+    width: 100%;
+    max-width: 530px;
+    margin: 6px auto 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.ct-tv-bezel {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9.5;
+    padding: 12px;
+    border-radius: 16px;
+    border: 4px solid #334155;
+    background: linear-gradient(145deg, #1e293b, #090d16);
+    box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.85),
+        inset 0 0 10px rgba(255, 255, 255, 0.08);
+    box-sizing: border-box;
+}
+
+.ct-tv-screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    background: #030712;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.95);
+    transition: box-shadow 0.5s ease;
+}
+
+.ct-tv-screen.powered-on {
+    box-shadow:
+        inset 0 0 20px rgba(59, 130, 246, 0.35),
+        0 0 28px rgba(96, 165, 250, 0.45);
+}
+
+/* Efecto sutil de líneas de pantalla */
+.ct-tv-screen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.03) 0px,
+        rgba(255, 255, 255, 0.03) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* Estado 1: Tele apagada esperando disco */
+.ct-tv-standby {
+    color: #475569;
+    font-family: "Courier New", monospace;
+    font-size: 0.95rem;
+    letter-spacing: 2px;
+}
+
+/* Estado 2: Pantalla de carga en la televisión */
+.ct-tv-loading {
+    width: 82%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    animation: fadeIn 0.3s ease;
+    z-index: 2;
+}
+
+.ct-load-icon {
+    font-size: 2.5rem;
+    animation: bounceGift 0.55s infinite alternate;
+}
+
+.ct-load-title {
+    font-family: "Courier New", monospace;
+    font-size: 1.05rem;
+    font-weight: bold;
+    color: #93c5fd;
+    letter-spacing: 1px;
+}
+
+.ct-load-bar {
+    width: 100%;
+    height: 16px;
+    border-radius: 999px;
+    border: 2px solid #60a5fa;
+    background: rgba(15, 23, 42, 0.9);
+    padding: 2px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.ct-load-fill {
+    width: 0%;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #3b82f6, #60a5fa, #fde047);
+    transition: width 2.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ct-load-pct {
+    font-family: "Courier New", monospace;
+    font-size: 0.9rem;
+    color: #fde047;
+}
+
+/* Estado 3: Foto cargada en toda la pantalla de la tele */
+.ct-tv-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    animation: tvPhotoReveal 0.65s cubic-bezier(0.18, 0.89, 0.32, 1.15) forwards;
+    z-index: 3;
+}
+
+.ct-tv-led {
+    position: absolute;
+    bottom: 4px;
+    right: 18px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ef4444;
+    transition: background 0.3s, box-shadow 0.3s;
+}
+
+.ct-tv-led.on {
+    background: #4ade80;
+    box-shadow: 0 0 8px #4ade80;
+}
+
+/* Peana / soporte de la televisión */
+.ct-tv-stand {
+    width: 110px;
+    height: 12px;
+    background: linear-gradient(180deg, #1e293b, #334155);
+    border-left: 2px solid #475569;
+    border-right: 2px solid #475569;
+}
+
+.ct-tv-base {
+    width: 210px;
+    height: 8px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #1e293b, #64748b, #1e293b);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
+}
+
+/* Consola y disco animándose hacia la ranura */
+.ct-console-zone {
+    position: relative;
+    width: 100%;
+    max-width: 340px;
+    height: 92px;
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.ct-disc {
+    position: absolute;
+    top: 0;
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    background:
+        conic-gradient(
+            from 25deg,
+            #93c5fd 0deg,
+            #f8fafc 45deg,
+            #c084fc 95deg,
+            #fde047 145deg,
+            #60a5fa 210deg,
+            #f8fafc 275deg,
+            #93c5fd 360deg
+        );
+    border: 2px solid #ffffff;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+}
+
+.ct-disc::before {
+    content: "❤️";
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #0f172a;
+    border: 2px solid #fde047;
+    font-size: 0.65rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ct-disc.inserting {
+    animation: discInsertIntoConsole 1.15s cubic-bezier(0.32, 0, 0.67, 1) forwards;
+}
+
+.ct-console-box {
+    position: relative;
+    width: 270px;
+    height: 44px;
+    border-radius: 10px;
+    border: 3px solid #60a5fa;
+    background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+    box-shadow:
+        inset 0 2px 6px rgba(255, 255, 255, 0.15),
+        0 8px 20px rgba(0, 0, 0, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    box-sizing: border-box;
+    z-index: 4;
+}
+
+.ct-console-slot {
+    width: 155px;
+    height: 7px;
+    border-radius: 999px;
+    background: #020617;
+    border: 1px solid #38bdf8;
+    box-shadow: inset 0 2px 4px #000000, 0 0 8px rgba(56, 189, 248, 0.45);
+}
+
+.ct-console-led {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #334155;
+    border: 1px solid #94a3b8;
+    transition: background 0.3s, box-shadow 0.3s;
+}
+
+.ct-console-led.reading {
+    background: #38bdf8;
+    box-shadow: 0 0 10px #38bdf8;
+    animation: pulseBeacon 0.35s infinite alternate;
+}
+
+.ct-console-led.ready {
+    background: #4ade80;
+    box-shadow: 0 0 12px #4ade80;
+}
+
+.ct-status {
+    font-size: 0.96rem;
+    color: #93c5fd;
+    margin: 10px 0 6px;
+    font-style: italic;
+}
+
+.ct-reward {
+    width: 100%;
+    margin-top: 6px;
+    animation: polaroidEject 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ct-reward h2 {
+    margin: 2px 0 8px;
+    color: #ffe9a2;
+    font-size: 1.5rem;
+}
+
+.ct-reward p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin: 0 0 12px;
+    color: #fff7e8;
+}
+
+@keyframes discInsertIntoConsole {
+    0% {
+        transform: translateY(-8px) rotate(0deg) scale(1);
+        opacity: 1;
+    }
+    45% {
+        transform: translateY(16px) rotate(180deg) scale(0.96);
+        opacity: 1;
+    }
+    85% {
+        transform: translateY(42px) rotate(320deg) scaleY(0.55) scaleX(0.92);
+        opacity: 0.9;
+    }
+    100% {
+        transform: translateY(54px) rotate(360deg) scaleY(0.15) scaleX(0.85);
+        opacity: 0;
+    }
+}
+
+@keyframes tvPhotoReveal {
+    0% {
+        opacity: 0;
+        transform: scale(1.08);
+        filter: brightness(2);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+        filter: brightness(1);
+    }
+}
+/* =========================================
+   ESCENA REPRODUCTOR MP3 + CASCOS (DÍA 10)
+   ========================================= */
+
+.modal-box.is-mp3-player {
+    border-color: #38bdf8;
+    background: radial-gradient(circle at top, #16324f 0%, #131b2e 62%, #090d16 100%);
+    box-shadow:
+        inset 0 0 32px rgba(56, 189, 248, 0.22),
+        0 0 42px rgba(14, 165, 233, 0.32),
+        0 20px 50px rgba(0, 0, 0, 0.92);
+}
+
+.mp3-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    animation: fadeIn 0.35s ease;
+}
+
+/* Escenario donde los cascos se enchufan al MP3 */
+.mp3-rig {
+    position: relative;
+    width: 100%;
+    max-width: 390px;
+    height: 235px;
+    margin: 8px auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Reproductor MP3 físico */
+.mp3-device {
+    position: relative;
+    width: 132px;
+    height: 205px;
+    border-radius: 20px;
+    border: 3px solid #e2e8f0;
+    background: linear-gradient(145deg, #f8fafc 0%, #cbd5e1 55%, #94a3b8 100%);
+    box-shadow:
+        inset 0 2px 6px #ffffff,
+        0 14px 28px rgba(0, 0, 0, 0.8);
+    padding: 12px 10px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 3;
+    transform: translateX(-48px);
+}
+
+/* Puerto jack en el lateral derecho del MP3 */
+.mp3-jack-port {
+    position: absolute;
+    right: -6px;
+    top: 48px;
+    width: 6px;
+    height: 18px;
+    border-radius: 0 4px 4px 0;
+    background: #1e293b;
+    border: 1px solid #475569;
+}
+
+/* Pantalla LCD del MP3 */
+.mp3-screen {
+    width: 100%;
+    height: 76px;
+    border-radius: 8px;
+    border: 2px solid #334155;
+    background: #0f172a;
+    padding: 6px 7px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    transition: background 0.4s, box-shadow 0.4s;
+}
+
+.mp3-screen.lit {
+    background: linear-gradient(180deg, #0c4a6e 0%, #082f49 100%);
+    box-shadow:
+        inset 0 0 12px rgba(56, 189, 248, 0.55),
+        0 0 14px rgba(56, 189, 248, 0.35);
+}
+
+.mp3-screen-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: "Courier New", monospace;
+    font-size: 0.65rem;
+    color: #7dd3fc;
+}
+
+.mp3-song-marquee {
+    font-family: "Courier New", monospace;
+    font-size: 0.76rem;
+    font-weight: bold;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Ecualizador animado dentro de la pantalla del MP3 */
+.mp3-eq {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 3px;
+    height: 18px;
+}
+
+.mp3-eq span {
+    width: 4px;
+    height: 4px;
+    border-radius: 2px;
+    background: #38bdf8;
+    transition: height 0.2s;
+}
+
+.mp3-eq.playing span {
+    animation: mp3EqBounce 0.55s ease-in-out infinite alternate;
+}
+
+.mp3-eq.playing span:nth-child(2) { animation-delay: 0.12s; }
+.mp3-eq.playing span:nth-child(3) { animation-delay: 0.25s; }
+.mp3-eq.playing span:nth-child(4) { animation-delay: 0.08s; }
+.mp3-eq.playing span:nth-child(5) { animation-delay: 0.32s; }
+.mp3-eq.playing span:nth-child(6) { animation-delay: 0.18s; }
+
+/* Rueda de control con botón central de Play/Pause */
+.mp3-wheel {
+    position: relative;
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffffff 0%, #e2e8f0 100%);
+    border: 2px solid #94a3b8;
+    box-shadow:
+        inset 0 2px 5px rgba(255, 255, 255, 0.9),
+        0 3px 8px rgba(0, 0, 0, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #475569;
+    font-size: 0.62rem;
+    font-weight: bold;
+}
+
+.mp3-wheel-label-top {
+    position: absolute;
+    top: 6px;
+    letter-spacing: 0.5px;
+}
+
+.mp3-wheel-label-left {
+    position: absolute;
+    left: 7px;
+}
+
+.mp3-wheel-label-right {
+    position: absolute;
+    right: 7px;
+}
+
+/* Botón físico central del MP3 para parar/reanudar */
+.mp3-play-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid #0284c7;
+    background: linear-gradient(145deg, #38bdf8, #0284c7);
+    color: #ffffff;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(2, 132, 199, 0.5);
+    transition: transform 0.15s, background 0.2s, box-shadow 0.2s;
+    z-index: 4;
+}
+
+.mp3-play-btn:hover:not(:disabled) {
+    transform: scale(1.1);
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.85);
+}
+
+.mp3-play-btn:active:not(:disabled) {
+    transform: scale(0.94);
+}
+
+.mp3-play-btn:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+/* Grupo de cascos + cable + clavija jack que se desplaza hasta enchufarse */
+.mp3-headset-group {
+    position: absolute;
+    left: calc(50% + 18px);
+    top: 34px;
+    display: flex;
+    align-items: center;
+    transform: translateX(46px);
+    transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 2;
+}
+
+.mp3-headset-group.plugged {
+    transform: translateX(0px);
+}
+
+/* Clavija Jack 3.5mm */
+.mp3-jack-tip {
+    width: 14px;
+    height: 5px;
+    border-radius: 3px 0 0 3px;
+    background: linear-gradient(180deg, #fde047, #ca8a04);
+    border: 1px solid #854d0e;
+}
+
+.mp3-jack-body {
+    width: 18px;
+    height: 11px;
+    border-radius: 3px;
+    background: #1e293b;
+    border: 1px solid #64748b;
+}
+
+/* Cable curvo hacia los cascos */
+.mp3-cable {
+    width: 34px;
+    height: 44px;
+    border-bottom: 4px solid #38bdf8;
+    border-right: 4px solid #38bdf8;
+    border-radius: 0 0 18px 0;
+    margin-top: -28px;
+}
+
+/* Auriculares / Cascos */
+.mp3-headphones {
+    font-size: 3.4rem;
+    margin-left: -6px;
+    margin-top: -42px;
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.7));
+    transition: transform 0.3s;
+}
+
+.mp3-headphones.jamming {
+    animation: headphonesPulse 0.65s ease-in-out infinite alternate;
+}
+
+.mp3-status {
+    font-size: 0.96rem;
+    color: #7dd3fc;
+    margin: 4px 0 8px;
+    font-style: italic;
+}
+
+.mp3-reward {
+    width: 100%;
+    margin-top: 6px;
+    animation: polaroidEject 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.mp3-reward h2 {
+    margin: 2px 0 8px;
+    color: #ffe9a2;
+    font-size: 1.5rem;
+}
+
+.mp3-reward p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin: 0 0 12px;
+    color: #fff7e8;
+}
+
+@keyframes mp3EqBounce {
+    0% { height: 4px; }
+    100% { height: 17px; }
+}
+
+@keyframes headphonesPulse {
+    from { transform: scale(1) rotate(-4deg); }
+    to { transform: scale(1.1) rotate(4deg); }
+}
+/* =========================================
+   ESCENA COCHE CON REMOLQUE EN BUCLE (DÍA 12)
+   ========================================= */
+
+.modal-box.is-road-decor {
+    max-width: 560px;
+    border-color: #f87171;
+    background: radial-gradient(circle at top, #1e3a5f 0%, #2a121d 60%, #14080e 100%);
+    box-shadow:
+        inset 0 0 30px rgba(248, 113, 113, 0.2),
+        0 0 42px rgba(239, 68, 68, 0.28),
+        0 20px 50px rgba(0, 0, 0, 0.92);
+}
+
+.rd-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    animation: fadeIn 0.35s ease;
+}
+
+.rd-main-title {
+    margin: 4px 0 14px;
+    color: #ffe9a2;
+    font-size: clamp(1.25rem, 3.6vw, 1.62rem);
+    line-height: 1.35;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    text-shadow: 0 3px 10px rgba(0, 0, 0, 0.75);
+}
+
+/* Escenario de carretera donde circula el coche en bucle */
+.rd-scene {
+    position: relative;
+    width: 100%;
+    height: 185px;
+    border-radius: 14px;
+    border: 3px solid #c9a64c;
+    background: linear-gradient(180deg, #0f172a 0%, #1e293b 58%, #334155 58%, #1e293b 100%);
+    overflow: hidden;
+    box-shadow:
+        inset 0 0 22px rgba(0, 0, 0, 0.75),
+        0 10px 24px rgba(0, 0, 0, 0.75);
+    margin-bottom: 14px;
+}
+
+/* Luna y árboles de fondo */
+.rd-moon {
+    position: absolute;
+    top: 14px;
+    right: 26px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fffbeb 0%, #fde047 100%);
+    box-shadow: 0 0 18px rgba(253, 224, 71, 0.75);
+}
+
+.rd-scenery {
+    position: absolute;
+    bottom: 66px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    font-size: 2.1rem;
+    opacity: 0.85;
+    pointer-events: none;
+}
+
+/* Asfalto y líneas discontinuas de la carretera */
+.rd-road {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 68px;
+    background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+    border-top: 3px solid #cbd5e1;
+}
+
+.rd-road-lines {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 200%;
+    height: 5px;
+    transform: translateY(-50%);
+    background: repeating-linear-gradient(
+        90deg,
+        #fde047 0px,
+        #fde047 34px,
+        transparent 34px,
+        transparent 72px
+    );
+}
+
+/* =========================================
+   VEHÍCULO 1: COCHE SOLO (IDA -> DERECHA)
+   ========================================= */
+.rd-trip-out {
+    position: absolute;
+    bottom: 22px;
+    left: 0;
+    display: flex;
+    align-items: flex-end;
+    animation: carGoOutLoop 8s linear infinite;
+    z-index: 4;
+}
+
+/* =========================================
+   VEHÍCULO 2: COCHE CON REMOLQUE (VUELTA <- IZQUIERDA)
+   ========================================= */
+.rd-trip-back {
+    position: absolute;
+    bottom: 22px;
+    left: 0;
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    animation: carReturnWithTrailerLoop 8s linear infinite;
+    z-index: 4;
+}
+
+/* Carrocería del coche rojo navideño */
+.rd-car {
+    position: relative;
+    width: 96px;
+    height: 44px;
+    animation: engineBounce 0.3s ease-in-out infinite alternate;
+}
+
+.rd-car-roof {
+    position: absolute;
+    top: 0;
+    left: 18px;
+    width: 54px;
+    height: 22px;
+    border-radius: 14px 16px 0 0;
+    background: linear-gradient(180deg, #ef4444, #b91c1c);
+    border: 2px solid #7f1d1d;
+    border-bottom: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 2px 5px 0;
+    box-sizing: border-box;
+}
+
+.rd-window {
+    width: 19px;
+    height: 13px;
+    border-radius: 5px 5px 1px 1px;
+    background: linear-gradient(135deg, #bae6fd, #38bdf8);
+    border: 1px solid #1e293b;
+}
+
+.rd-car-body {
+    position: absolute;
+    bottom: 7px;
+    left: 0;
+    width: 96px;
+    height: 22px;
+    border-radius: 8px 12px 6px 6px;
+    background: linear-gradient(180deg, #dc2626, #991b1b);
+    border: 2px solid #7f1d1d;
+    box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.3);
+}
+
+/* Faro delantero amarillo */
+.rd-headlight {
+    position: absolute;
+    top: 4px;
+    width: 6px;
+    height: 8px;
+    border-radius: 3px;
+    background: #fef08a;
+    box-shadow: 0 0 12px #fde047, 0 0 20px #fef08a;
+}
+
+.rd-car.facing-right .rd-headlight {
+    right: -2px;
+}
+
+.rd-car.facing-left .rd-headlight {
+    left: -2px;
+}
+
+/* Ruedas girando */
+.rd-wheel {
+    position: absolute;
+    bottom: 0;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #0f172a;
+    border: 2px solid #94a3b8;
+    box-sizing: border-box;
+    animation: spinWheel 0.5s linear infinite;
+}
+
+.rd-wheel::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    border: 2px dashed #e2e8f0;
+}
+
+.rd-wheel-front {
+    right: 12px;
+}
+
+.rd-wheel-back {
+    left: 12px;
+}
+
+/* Enganche entre coche y remolque */
+.rd-hitch {
+    width: 14px;
+    height: 4px;
+    background: #94a3b8;
+    margin-bottom: 13px;
+    border-radius: 2px;
+}
+
+/* Remolque cargado de decoración navideña */
+.rd-trailer {
+    position: relative;
+    width: 112px;
+    height: 62px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    animation: engineBounce 0.34s ease-in-out 0.1s infinite alternate;
+}
+
+.rd-cargo {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 2px;
+    margin-bottom: -4px;
+    font-size: 1.65rem;
+    line-height: 1;
+    z-index: 2;
+    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.5));
+}
+
+.rd-trailer-bed {
+    width: 100%;
+    height: 22px;
+    margin-bottom: 7px;
+    border-radius: 6px;
+    border: 2px solid #78350f;
+    background: repeating-linear-gradient(
+        90deg,
+        #b45309 0px,
+        #b45309 18px,
+        #92400e 18px,
+        #92400e 20px
+    );
+    box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    font-weight: bold;
+    color: #fef3c7;
+    letter-spacing: 0.5px;
+}
+
+.rd-trailer .rd-wheel-back {
+    left: 22px;
+}
+
+.rd-trailer .rd-wheel-front {
+    right: 22px;
+}
+
+.rd-message {
+    font-size: 1.06rem;
+    line-height: 1.6;
+    margin: 4px 0 12px;
+    color: #fff7e8;
+}
+
+/* Keyframes de ida (0% -> 45%) y vuelta con remolque (50% -> 95%) en bucle infinito */
+@keyframes carGoOutLoop {
+    0% {
+        transform: translateX(-140px);
+        opacity: 1;
+    }
+    44% {
+        transform: translateX(620px);
+        opacity: 1;
+    }
+    45%, 100% {
+        transform: translateX(620px);
+        opacity: 0;
+    }
+}
+
+@keyframes carReturnWithTrailerLoop {
+    0%, 49% {
+        transform: translateX(620px);
+        opacity: 0;
+    }
+    50% {
+        transform: translateX(620px);
+        opacity: 1;
+    }
+    96% {
+        transform: translateX(-260px);
+        opacity: 1;
+    }
+    97%, 100% {
+        transform: translateX(-260px);
+        opacity: 0;
+    }
+}
+
+@keyframes engineBounce {
+    from { transform: translateY(0px); }
+    to { transform: translateY(-2px); }
+}
+
+@keyframes spinWheel {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+/* Pilas de azulejos encima del remolque (Día 12) */
+.rd-tiles-load {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 5px;
+    margin-bottom: -2px;
+    padding: 0 8px;
+    z-index: 2;
+}
+
+.rd-tile-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.rd-tile-piece {
+    width: 26px;
+    height: 6px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #f8fafc 0%, #bae6fd 50%, #e2e8f0 100%);
+    border: 1px solid #0284c7;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.rd-tile-piece.terracotta {
+    background: linear-gradient(90deg, #fed7aa 0%, #fb923c 50%, #ea580c 100%);
+    border-color: #9a3412;
+}
+/* =========================================
+   ESCENA ITINERARIO NAVIDEÑO CON PREFERENCIA (DÍA 13)
+   ========================================= */
+
+.modal-box.is-itinerary {
+    max-width: 540px;
+    border-color: #fde047;
+    background: radial-gradient(circle at top, #3b1838 0%, #1f112c 60%, #100818 100%);
+    box-shadow:
+        inset 0 0 32px rgba(253, 224, 71, 0.2),
+        0 0 42px rgba(250, 204, 21, 0.28),
+        0 20px 50px rgba(0, 0, 0, 0.92);
+}
+
+.it-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    animation: fadeIn 0.35s ease;
+}
+
+.it-stage h2 {
+    margin: 4px 0 6px;
+    color: #ffe9a2;
+    font-size: 1.52rem;
+}
+
+.it-subtitle {
+    font-size: 0.96rem;
+    color: #f3e8ff;
+    margin: 0 0 14px;
+    line-height: 1.45;
+}
+
+/* Paso 1: Selector de pueblo para las luces */
+.it-town-section {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 2px solid rgba(253, 224, 71, 0.35);
+    background: rgba(255, 255, 255, 0.06);
+    margin-bottom: 14px;
+    box-sizing: border-box;
+}
+
+.it-town-label {
+    font-size: 0.92rem;
+    font-weight: bold;
+    color: #fde047;
+    margin-bottom: 10px;
+}
+
+.it-town-pills {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.it-town-btn {
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 2px solid rgba(253, 224, 71, 0.45);
+    background: rgba(15, 23, 42, 0.55);
+    color: #fff7e8;
+    font-family: Georgia, serif;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.it-town-btn:hover {
+    transform: translateY(-2px);
+    border-color: #fde047;
+}
+
+.it-town-btn.selected {
+    background: linear-gradient(135deg, #fde047, #d97706);
+    border-color: #ffffff;
+    color: #24140c;
+    box-shadow: 0 0 16px rgba(253, 224, 71, 0.55);
+}
+
+/* Tarjetas sueltas de los 3 planes para elegir orden */
+.it-pool {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 14px;
+}
+
+.it-plan-card {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 12px;
+    border: 2px solid rgba(255, 233, 162, 0.45);
+    background: linear-gradient(135deg, rgba(141, 41, 56, 0.55), rgba(45, 9, 16, 0.75));
+    color: #fff7e8;
+    font-family: Georgia, serif;
+    font-size: 1rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.2s, border-color 0.2s, opacity 0.25s, background 0.2s;
+    box-sizing: border-box;
+}
+
+.it-plan-card:hover:not(:disabled) {
+    transform: translateY(-2px) scale(1.01);
+    border-color: #fde047;
+    background: linear-gradient(135deg, rgba(180, 55, 75, 0.72), rgba(70, 15, 26, 0.85));
+}
+
+.it-plan-card.picked {
+    opacity: 0.42;
+    cursor: default;
+    border-style: dashed;
+}
+
+.it-plan-tag {
+    font-size: 0.8rem;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(253, 224, 71, 0.2);
+    color: #fde047;
+    white-space: nowrap;
+}
+
+/* Lista ordenada final que va construyendo el usuario */
+.it-order-box {
+    width: 100%;
+    padding: 14px;
+    border-radius: 14px;
+    border: 2px dashed #fde047;
+    background: rgba(15, 8, 24, 0.75);
+    box-sizing: border-box;
+    margin-bottom: 12px;
+}
+
+.it-order-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 0.92rem;
+    font-weight: bold;
+    color: #fde047;
+}
+
+.it-reset-btn {
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(253, 224, 71, 0.55);
+    background: rgba(253, 224, 71, 0.12);
+    color: #fde68a;
+    font-family: Georgia, serif;
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.it-reset-btn:hover {
+    background: rgba(253, 224, 71, 0.25);
+}
+
+.it-ordered-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.it-order-slot {
+    min-height: 44px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.04);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    font-size: 0.96rem;
+    color: #94a3b8;
+    transition: all 0.3s ease;
+}
+
+.it-order-slot.filled {
+    border-color: #34d399;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(6, 95, 70, 0.32));
+    color: #ffffff;
+    font-weight: bold;
+    animation: popIn 0.3s ease;
+}
+
+.it-rank-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #fde047;
+    color: #24140c;
+    font-weight: bold;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.it-confirm-btn {
+    padding: 12px 26px;
+    border-radius: 999px;
+    border: 2px solid #ffffff;
+    background: linear-gradient(135deg, #fde047, #eab308);
+    color: #24140c;
+    font-family: Georgia, serif;
+    font-size: 1.05rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(253, 224, 71, 0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: popIn 0.35s ease;
+}
+
+.it-confirm-btn:hover {
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 8px 24px rgba(253, 224, 71, 0.65);
+}
+
+.it-final-card {
+    width: 100%;
+    margin-top: 8px;
+    animation: polaroidEject 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.it-final-card h2 {
+    color: #34d399;
+    margin: 4px 0 8px;
+}
+
+.it-final-card p {
+    font-size: 1.04rem;
+    line-height: 1.55;
+    margin: 0 0 10px;
+}
+/* =========================================
+   ESCENA CÁMARA INSTANTÁNEA Y POLAROID (DÍA 14)
+   ========================================= */
+
+.modal-box.is-camera-polaroid {
+    max-width: 520px;
+    border-color: #fda4af;
+    background: radial-gradient(circle at top, #4c1d2e 0%, #24101c 62%, #12070e 100%);
+    box-shadow:
+        inset 0 0 32px rgba(253, 164, 175, 0.2),
+        0 0 42px rgba(244, 63, 94, 0.28),
+        0 20px 50px rgba(0, 0, 0, 0.92);
+}
+
+.cp-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    animation: fadeIn 0.35s ease;
+}
+
+/* Destello del flash de la cámara */
+.cp-flash {
+    position: absolute;
+    inset: -40px;
+    background: radial-gradient(circle, #ffffff 0%, #fffbeb 55%, transparent 82%);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 25;
+}
+
+.cp-flash.active {
+    animation: cameraFlashBang 0.7s ease-out forwards;
+}
+
+/* Zona superior donde aparece la cámara y expulsa la Polaroid */
+.cp-rig {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 6px;
+}
+
+/* Cuerpo de la cámara Polaroid */
+.cp-camera {
+    position: relative;
+    width: 210px;
+    height: 158px;
+    border-radius: 22px;
+    border: 3px solid #cbd5e1;
+    background: linear-gradient(180deg, #fffdf9 0%, #f1ece1 72%, #334155 72%, #1e293b 100%);
+    box-shadow:
+        inset 0 3px 8px rgba(255, 255, 255, 0.9),
+        0 14px 28px rgba(0, 0, 0, 0.78);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 4;
+    transform-origin: center bottom;
+}
+
+.cp-camera.entering {
+    animation: cameraEnterPop 0.75s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+}
+
+.cp-camera.shutter-kick {
+    animation: cameraShutterKick 0.32s ease;
+}
+
+/* Visor y flash superior de la cámara */
+.cp-top-bar {
+    position: absolute;
+    top: 14px;
+    left: 18px;
+    right: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cp-viewfinder {
+    width: 32px;
+    height: 24px;
+    border-radius: 6px;
+    background: #0f172a;
+    border: 2px solid #64748b;
+    box-shadow: inset 0 0 6px #38bdf8;
+}
+
+.cp-flash-unit {
+    width: 44px;
+    height: 24px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #e2e8f0, #94a3b8);
+    border: 2px solid #475569;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cp-flash-bulb {
+    width: 28px;
+    height: 12px;
+    border-radius: 3px;
+    background: #fef9c3;
+    box-shadow: inset 0 0 4px #f59e0b;
+}
+
+/* Botón disparador rojo */
+.cp-shutter-btn {
+    position: absolute;
+    right: 18px;
+    top: 56px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #f87171, #dc2626);
+    border: 2px solid #991b1b;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45);
+}
+
+/* Objetivo central de la cámara */
+.cp-lens {
+    position: relative;
+    width: 68px;
+    height: 68px;
+    margin-top: -12px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #1e293b 0%, #090d16 75%);
+    border: 5px solid #94a3b8;
+    box-shadow:
+        0 0 0 3px #334155,
+        0 6px 14px rgba(0, 0, 0, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.cp-lens-glass {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #7dd3fc 0%, #1d4ed8 45%, #090d16 85%);
+    border: 2px solid #475569;
+}
+
+/* Clásica franja arcoíris Polaroid */
+.cp-rainbow {
+    position: absolute;
+    bottom: 42px;
+    width: 34px;
+    height: 44px;
+    background: linear-gradient(
+        90deg,
+        #ef4444 0%,
+        #ef4444 20%,
+        #f97316 20%,
+        #f97316 40%,
+        #eab308 40%,
+        #eab308 60%,
+        #22c55e 60%,
+        #22c55e 80%,
+        #3b82f6 80%,
+        #3b82f6 100%
+    );
+    opacity: 0.9;
+    z-index: 1;
+}
+
+/* Ranura inferior por donde sale la foto */
+.cp-slot {
+    position: absolute;
+    bottom: 14px;
+    width: 158px;
+    height: 9px;
+    border-radius: 999px;
+    background: #020617;
+    border: 1px solid #64748b;
+    box-shadow: inset 0 2px 5px #000000;
+}
+
+/* Contenedor por donde se desliza la foto Polaroid hacia fuera */
+.cp-eject-chute {
+    position: relative;
+    width: 260px;
+    margin-top: -12px;
+    padding-top: 4px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    z-index: 3;
+}
+
+.cp-polaroid {
+    width: 230px;
+    background: #fffdf8;
+    padding: 12px 12px 18px;
+    border-radius: 6px;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.82);
+    color: #24140c;
+    transform: translateY(-108%);
+    opacity: 0;
+    transition: transform 1.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+.cp-polaroid.ejected {
+    transform: translateY(0%) rotate(-1.5deg);
+    opacity: 1;
+}
+
+.cp-polaroid-photo-wrap {
+    width: 100%;
+    height: 195px;
+    background: #1e1b18;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.cp-polaroid-photo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.15) contrast(0.6) blur(3px);
+    transition: filter 1.8s ease;
+}
+
+.cp-polaroid.developed .cp-polaroid-photo-wrap img {
+    filter: brightness(1) contrast(1) blur(0px);
+}
+
+.cp-polaroid-caption {
+    margin-top: 10px;
+    font-family: Georgia, serif;
+    font-size: 0.96rem;
+    font-weight: bold;
+    color: #3a1d14;
+}
+
+.cp-status {
+    font-size: 0.96rem;
+    color: #fecdd3;
+    margin: 10px 0 6px;
+    font-style: italic;
+}
+
+.cp-reward {
+    width: 100%;
+    margin-top: 4px;
+    animation: fadeIn 0.6s ease forwards;
+}
+
+.cp-reward h2 {
+    margin: 2px 0 8px;
+    color: #ffe9a2;
+    font-size: 1.5rem;
+}
+
+.cp-reward p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin: 0 0 12px;
+    color: #fff7e8;
+}
+
+@keyframes cameraEnterPop {
+    0% {
+        opacity: 0;
+        transform: translateY(-35px) scale(0.6) rotate(-8deg);
+    }
+    70% {
+        opacity: 1;
+        transform: translateY(4px) scale(1.04) rotate(2deg);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0deg);
+    }
+}
+
+@keyframes cameraShutterKick {
+    0% { transform: scale(1); }
+    40% { transform: scale(0.93) translateY(3px); }
+    100% { transform: scale(1) translateY(0); }
+}
+
+@keyframes cameraFlashBang {
+    0% { opacity: 0.98; }
+    100% { opacity: 0; }
+}
+/* =========================================
+   ESCENA MÁQUINA EXPENDEDORA DE CHUCHES (DÍA 14)
+   ========================================= */
+
+.modal-box.is-candy-machine {
+    max-width: 530px;
+    border-color: #f472b6;
+    background: radial-gradient(circle at top, #501438 0%, #260c24 62%, #130614 100%);
+    box-shadow:
+        inset 0 0 32px rgba(244, 114, 182, 0.24),
+        0 0 42px rgba(236, 72, 153, 0.32),
+        0 20px 50px rgba(0, 0, 0, 0.92);
+}
+
+.cm-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    animation: fadeIn 0.35s ease;
+}
+
+.cm-stage h2 {
+    margin: 4px 0 6px;
+    color: #fbcfe8;
+    font-size: 1.5rem;
+}
+
+.cm-subtitle {
+    font-size: 0.95rem;
+    color: #fce7f3;
+    margin: 0 0 12px;
+    line-height: 1.4;
+}
+
+/* Huecos superiores donde se va formando ABORRONCHO (10 letras) */
+.cm-word-bar {
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.cm-letter-slot {
+    width: 28px;
+    height: 36px;
+    border-radius: 7px;
+    border: 2px solid #f472b6;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fde047;
+    font-size: 1.18rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.25s, background 0.25s, border-color 0.25s;
+}
+
+.cm-letter-slot.found {
+    background: linear-gradient(135deg, #f472b6, #db2777);
+    border-color: #ffffff;
+    color: #ffffff;
+    transform: scale(1.07);
+    box-shadow: 0 0 12px rgba(244, 114, 182, 0.65);
+}
+
+/* Cuerpo de la máquina expendedora de chuches */
+.cm-machine {
+    position: relative;
+    width: 100%;
+    max-width: 340px;
+    border-radius: 22px 22px 14px 14px;
+    border: 4px solid #f9a8d4;
+    background: linear-gradient(180deg, #be185d 0%, #831843 72%, #500724 100%);
+    padding: 12px 14px 14px;
+    box-sizing: border-box;
+    box-shadow:
+        inset 0 3px 10px rgba(255, 255, 255, 0.35),
+        0 14px 28px rgba(0, 0, 0, 0.85);
+}
+
+.cm-marquee {
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: #1f0714;
+    border: 2px solid #fde047;
+    color: #fde047;
+    font-size: 0.82rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    box-shadow: 0 0 12px rgba(253, 224, 71, 0.35);
+}
+
+/* Vitrina de cristal con las cápsulas de chuches */
+.cm-glass-dome {
+    position: relative;
+    width: 100%;
+    height: 195px;
+    border-radius: 14px;
+    border: 3px solid #fbcfe8;
+    background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.22), rgba(15, 7, 20, 0.85));
+    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.8);
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.cm-glass-dome.shaking {
+    animation: shakeHard 0.45s ease;
+}
+
+/* Cápsulas individuales de chuches dentro de la vitrina */
+.cm-capsule {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    font-weight: bold;
+    font-size: 1.15rem;
+    color: #1e1b18;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow:
+        inset -4px -4px 8px rgba(0, 0, 0, 0.28),
+        inset 4px 4px 8px rgba(255, 255, 255, 0.75),
+        0 5px 10px rgba(0, 0, 0, 0.55);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), left 0.45s ease, top 0.45s ease, opacity 0.35s ease;
+    user-select: none;
+}
+
+.cm-capsule:hover {
+    transform: scale(1.16) rotate(8deg);
+    z-index: 6;
+}
+
+.cm-capsule.c-pink {
+    background: radial-gradient(circle at 30% 30%, #fbcfe8, #ec4899);
+    color: #ffffff;
+}
+
+.cm-capsule.c-yellow {
+    background: radial-gradient(circle at 30% 30%, #fef9c3, #eab308);
+}
+
+.cm-capsule.c-mint {
+    background: radial-gradient(circle at 30% 30%, #a7f3d0, #10b981);
+    color: #ffffff;
+}
+
+.cm-capsule.c-orange {
+    background: radial-gradient(circle at 30% 30%, #fed7aa, #f97316);
+    color: #ffffff;
+}
+
+.cm-capsule.c-purple {
+    background: radial-gradient(circle at 30% 30%, #e9d5ff, #9333ea);
+    color: #ffffff;
+}
+
+.cm-capsule.collected {
+    transform: translateY(150px) scale(0.3);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.cm-capsule.trap-hit {
+    background: radial-gradient(circle at 30% 30%, #475569, #0f172a);
+    color: #f87171;
+    animation: shakeHard 0.35s ease;
+}
+
+/* Barra inferior de la máquina: botón agitar + trampilla de salida */
+.cm-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.cm-shake-btn {
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 2px solid #fde047;
+    background: linear-gradient(135deg, #fde047, #d97706);
+    color: #24140c;
+    font-family: Georgia, serif;
+    font-size: 0.82rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+    transition: transform 0.15s;
+}
+
+.cm-shake-btn:hover {
+    transform: scale(1.05);
+}
+
+.cm-shake-btn:active {
+    transform: scale(0.94);
+}
+
+.cm-chute-door {
+    flex: 1;
+    height: 32px;
+    border-radius: 8px;
+    background: #14050e;
+    border: 2px solid #f472b6;
+    box-shadow: inset 0 4px 8px #000000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: bold;
+    color: #f9a8d4;
+    letter-spacing: 1px;
+}
+
+.cm-feedback {
+    min-height: 1.4em;
+    margin: 10px 0 4px;
+    font-size: 0.95rem;
+    font-style: italic;
+    color: #fbcfe8;
+}
+
+.cm-reward {
+    width: 100%;
+    margin-top: 6px;
+    animation: polaroidEject 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.cm-reward-icon {
+    font-size: 3.4rem;
+    margin: 2px 0 6px;
+}
+
+.cm-reward h2 {
+    margin: 2px 0 8px;
+    color: #fde047;
+    font-size: 1.5rem;
+}
+
+.cm-reward p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin: 0 0 12px;
+    color: #fff7e8;
+}
+/* =========================================
+   ESCENA TOP 5 ANIMES - DÍA DEL OTAKU (DÍA 16)
+   ========================================= */
+
+.modal-box.is-otaku-top {
+    max-width: 560px;
+    border-color: #a855f7;
+    background: radial-gradient(circle at top, #3b1454 0%, #1d0c33 62%, #0e061a 100%);
+    box-shadow:
+        inset 0 0 32px rgba(168, 85, 247, 0.25),
+        0 0 44px rgba(147, 51, 234, 0.35),
+        0 20px 50px rgba(0, 0, 0, 0.92);
+}
+
+.ot-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    animation: fadeIn 0.35s ease;
+}
+
+.ot-stage h2 {
+    margin: 4px 0 8px;
+    color: #fde047;
+    font-size: 1.5rem;
+}
+
+.ot-intro {
+    font-size: 0.98rem;
+    line-height: 1.5;
+    color: #f3e8ff;
+    margin: 0 0 14px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(216, 180, 254, 0.3);
+}
+
+.ot-controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.ot-reveal-btn {
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 2px solid #fde047;
+    background: linear-gradient(135deg, #a855f7, #7e22ce);
+    color: #ffffff;
+    font-family: Georgia, serif;
+    font-size: 0.98rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(168, 85, 247, 0.45);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.ot-reveal-btn:hover {
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 8px 22px rgba(168, 85, 247, 0.65);
+}
+
+.ot-reveal-all-btn {
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(253, 224, 71, 0.55);
+    background: rgba(253, 224, 71, 0.14);
+    color: #fde68a;
+    font-family: Georgia, serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.ot-reveal-all-btn:hover {
+    background: rgba(253, 224, 71, 0.26);
+}
+
+/* Lista del Top 5 */
+.ot-top-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.ot-item-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 2px solid rgba(192, 132, 252, 0.45);
+    background: linear-gradient(135deg, rgba(88, 28, 135, 0.5), rgba(30, 11, 54, 0.85));
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.6);
+    text-align: left;
+    animation: popIn 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+}
+
+.ot-item-card.rank-1 {
+    border-color: #fde047;
+    background: linear-gradient(135deg, rgba(202, 138, 4, 0.35), rgba(88, 28, 135, 0.75));
+    box-shadow: 0 0 22px rgba(253, 224, 71, 0.35);
+}
+
+.ot-rank-medal {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #e9d5ff, #a855f7);
+    color: #1e0836;
+    font-weight: bold;
+    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 2px solid #ffffff;
+}
+
+.ot-item-card.rank-1 .ot-rank-medal {
+    background: linear-gradient(135deg, #fef08a, #eab308);
+    color: #24140c;
+}
+
+.ot-anime-thumb {
+    width: 74px;
+    height: 56px;
+    border-radius: 8px;
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    object-fit: cover;
+    flex-shrink: 0;
+    background: #140824;
+}
+
+.ot-anime-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.ot-anime-name {
+    font-size: 1.06rem;
+    font-weight: bold;
+    color: #ffe9a2;
+    margin-bottom: 2px;
+}
+
+.ot-anime-note {
+    font-size: 0.84rem;
+    color: #e9d5ff;
+    line-height: 1.3;
+}
+
+/* Caja interactiva para que ella escriba su propio Top 5 */
+.ot-her-top-box {
+    width: 100%;
+    padding: 14px;
+    border-radius: 14px;
+    border: 2px dashed #fde047;
+    background: rgba(15, 7, 28, 0.78);
+    box-sizing: border-box;
+    margin-top: 4px;
+    animation: polaroidEject 0.7s ease forwards;
+}
+
+.ot-her-top-box h3 {
+    margin: 0 0 6px;
+    color: #fde047;
+    font-size: 1.25rem;
+}
+
+.ot-her-top-box p {
+    font-size: 0.92rem;
+    color: #f3e8ff;
+    margin: 0 0 12px;
+}
+
+.ot-her-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 12px;
+}
+
+.ot-her-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ot-her-row span {
+    width: 28px;
+    font-weight: bold;
+    color: #fde047;
+    font-size: 0.95rem;
+}
+
+.ot-her-input {
+    flex: 1;
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 2px solid #c084fc;
+    background: #ffffff;
+    color: #1e1b18;
+    font-family: Georgia, serif;
+    font-size: 0.95rem;
+    font-weight: bold;
+    outline: none;
+}
+
+.ot-her-input:focus {
+    border-color: #fde047;
+}
+
+.ot-her-summary {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 10px;
+    background: rgba(168, 85, 247, 0.22);
+    border: 1px solid #d8b4fe;
+    color: #fff7e8;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    text-align: left;
+}
+/* =========================================
+   ESCENA ARREPUCHAMIENTO + ¿QUÉ PREFIERES? (DÍA 11)
+   ========================================= */
+
+.modal-box.is-cozy-choice {
+    max-width: 560px;
+    border-color: #f59e0b;
+    background: radial-gradient(circle at top, #422006 0%, #241018 62%, #11070d 100%);
+    box-shadow:
+        inset 0 0 32px rgba(245, 158, 11, 0.22),
+        0 0 42px rgba(217, 119, 6, 0.32),
+        0 20px 50px rgba(0, 0, 0, 0.92);
+}
+
+.cc-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    animation: fadeIn 0.35s ease;
+}
+
+.cc-stage h2 {
+    margin: 4px 0 6px;
+    color: #fde68a;
+    font-size: 1.5rem;
+}
+
+.cc-subtitle {
+    font-size: 0.95rem;
+    color: #fef3c7;
+    margin: 0 0 12px;
+    line-height: 1.45;
+}
+
+/* Huecos de la palabra ARREPUCHAMIENTO (15 letras) */
+.cc-word-slots {
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    max-width: 470px;
+}
+
+.cc-slot {
+    width: 24px;
+    height: 32px;
+    border-radius: 6px;
+    border: 2px solid #f59e0b;
+    background: rgba(255, 251, 235, 0.08);
+    color: #fde047;
+    font-size: 1.02rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, background 0.25s, border-color 0.25s;
+}
+
+.cc-slot.filled {
+    background: linear-gradient(135deg, #f59e0b, #b45309);
+    border-color: #ffffff;
+    color: #ffffff;
+    transform: scale(1.07);
+}
+
+/* Manta de fichas desordenadas */
+.cc-blanket-pool {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    justify-content: center;
+    padding: 14px;
+    border-radius: 14px;
+    border: 2px dashed rgba(251, 191, 36, 0.45);
+    background: rgba(255, 255, 255, 0.05);
+    margin-bottom: 10px;
+    max-width: 440px;
+}
+
+.cc-letter-tile {
+    width: 36px;
+    height: 38px;
+    border-radius: 10px;
+    border: 2px solid #fde68a;
+    background: linear-gradient(145deg, #fef3c7, #f59e0b);
+    color: #291205;
+    font-family: Georgia, serif;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    transition: transform 0.18s, opacity 0.2s, background 0.2s;
+}
+
+.cc-letter-tile:hover:not(:disabled) {
+    transform: translateY(-3px) scale(1.08);
+}
+
+.cc-letter-tile.used {
+    opacity: 0.22;
+    transform: scale(0.85);
+    cursor: default;
+}
+
+.cc-letter-tile.shake-err {
+    background: linear-gradient(145deg, #fca5a5, #ef4444);
+    color: #ffffff;
+    animation: shakeHard 0.35s ease;
+}
+
+.cc-feedback {
+    min-height: 1.4em;
+    margin: 4px 0 6px;
+    font-size: 0.94rem;
+    font-style: italic;
+    color: #fde68a;
+}
+
+/* Fase 2: Descanso + ¿Qué prefieres? */
+.cc-choice-phase {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: polaroidEject 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.cc-rest-banner {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(253, 224, 71, 0.45);
+    background: rgba(251, 191, 36, 0.14);
+    color: #fffbeb;
+    font-size: 1.02rem;
+    line-height: 1.5;
+    margin-bottom: 14px;
+    box-sizing: border-box;
+}
+
+.cc-wyr-title {
+    margin: 0 0 12px;
+    color: #fde047;
+    font-size: 1.32rem;
+}
+
+.cc-wyr-buttons {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+@media (max-width: 480px) {
+    .cc-wyr-buttons {
+        grid-template-columns: 1fr;
+    }
+}
+
+.cc-wyr-btn {
+    padding: 13px 14px;
+    border-radius: 14px;
+    border: 2px solid transparent;
+    font-family: Georgia, serif;
+    font-size: 0.98rem;
+    font-weight: bold;
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.cc-wyr-btn.magic {
+    background: linear-gradient(135deg, #4338ca, #7e22ce);
+    border-color: #c084fc;
+    box-shadow: 0 6px 16px rgba(126, 34, 206, 0.45);
+}
+
+.cc-wyr-btn.dragon {
+    background: linear-gradient(135deg, #065f46, #0f766e);
+    border-color: #34d399;
+    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+}
+
+.cc-wyr-btn:hover {
+    transform: translateY(-3px) scale(1.02);
+}
+
+.cc-wyr-btn.active {
+    border-color: #fde047;
+    box-shadow: 0 0 22px rgba(253, 224, 71, 0.65);
+    transform: scale(1.03);
+}
+
+.cc-wyr-tag {
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    opacity: 0.9;
+}
+
+/* Resultado de la opción elegida (imagen + audio) */
+.cc-wyr-result {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(253, 224, 71, 0.4);
+    animation: fadeIn 0.4s ease;
+}
+
+.cc-movie-frame {
+    width: 100%;
+    max-width: 350px;
+    border-radius: 14px;
+    border: 3px solid #fde047;
+    overflow: hidden;
+    margin: 4px auto 12px;
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.8);
+    background: #140a10;
+}
+
+.cc-movie-frame img {
+    width: 100%;
+    max-height: 215px;
+    object-fit: cover;
+    display: block;
+}
+
+.cc-wyr-result p {
+    font-size: 1.02rem;
+    line-height: 1.55;
+    margin: 6px 0 10px;
+    color: #fff7e8;
+}
+/* =========================================
+   ESCENA TELÉFONO + SPOTIFY (DÍA 17)
+   ========================================= */
+
+.modal-box.is-spotify-phone {
+    max-width: 520px;
+    border-color: #1ed760;
+    background: radial-gradient(circle at top, #0f3d24 0%, #121816 62%, #070a09 100%);
+    box-shadow:
+        inset 0 0 32px rgba(30, 215, 96, 0.22),
+        0 0 44px rgba(29, 185, 84, 0.32),
+        0 20px 50px rgba(0, 0, 0, 0.92);
+}
+
+.sp-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    animation: fadeIn 0.35s ease;
+}
+
+/* Carcasa del teléfono móvil */
+.sp-phone {
+    position: relative;
+    width: 224px;
+    height: 365px;
+    margin: 6px auto 12px;
+    border-radius: 34px;
+    border: 4px solid #334155;
+    background: #090d16;
+    box-shadow:
+        0 0 0 2px #1e293b,
+        0 18px 36px rgba(0, 0, 0, 0.88);
+    padding: 10px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: translateY(70px) scale(0.88);
+    opacity: 0;
+}
+
+.sp-phone.entering {
+    animation: phoneSlideUp 0.85s cubic-bezier(0.18, 0.89, 0.32, 1.18) forwards;
+}
+
+/* Isla dinámica / cámara frontal */
+.sp-notch {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 64px;
+    height: 14px;
+    border-radius: 999px;
+    background: #020617;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 7px;
+    box-sizing: border-box;
+}
+
+.sp-notch::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #1e3a8a;
+}
+
+/* Pantalla interior del móvil */
+.sp-screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 24px;
+    background: #050807;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.5s ease;
+}
+
+.sp-screen.spotify-theme {
+    background: linear-gradient(180deg, #166534 0%, #121212 58%, #090909 100%);
+}
+
+/* Vista 1: Pantalla apagada / encendiéndose */
+.sp-lock-time {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 2.3rem;
+    font-weight: 300;
+    color: #e2e8f0;
+    letter-spacing: 1px;
+    animation: fadeIn 0.4s ease;
+}
+
+/* Vista 2: Icono de Spotify brotando de repente */
+.sp-splash {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.sp-logo-circle {
+    width: 86px;
+    height: 86px;
+    border-radius: 50%;
+    background: #1ed760;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 30px rgba(30, 215, 96, 0.75);
+    animation: spotifyLogoPop 0.65s cubic-bezier(0.18, 0.89, 0.32, 1.32) forwards;
+}
+
+.sp-logo-circle svg {
+    width: 54px;
+    height: 54px;
+}
+
+.sp-brand-name {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 0.4px;
+}
+
+/* Vista 3: Reproductor de Spotify sonando */
+.sp-player-ui {
+    width: 100%;
+    height: 100%;
+    padding: 34px 14px 14px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    animation: fadeIn 0.45s ease;
+}
+
+.sp-mini-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.65rem;
+    font-weight: bold;
+    letter-spacing: 0.8px;
+    color: #bbf7d0;
+    text-transform: uppercase;
+}
+
+.sp-cover-art {
+    width: 124px;
+    height: 124px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #1ed760, #065f46);
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.4rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.sp-cover-art.pulsing {
+    animation: albumBeat 0.8s ease-in-out infinite alternate;
+}
+
+.sp-track-meta {
+    width: 100%;
+    text-align: left;
+}
+
+.sp-track-title {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sp-track-artist {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 0.76rem;
+    color: #a7f3d0;
+    margin-top: 2px;
+}
+
+.sp-progress-wrap {
+    width: 100%;
+}
+
+.sp-progress-bar {
+    width: 100%;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.22);
+    overflow: hidden;
+}
+
+.sp-progress-fill {
+    width: 35%;
+    height: 100%;
+    background: #1ed760;
+    border-radius: 999px;
+}
+
+.sp-progress-fill.running {
+    animation: spotifyProgressLoop 14s linear infinite;
+}
+
+.sp-controls-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    color: #ffffff;
+    font-size: 1rem;
+}
+
+.sp-play-circle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: none;
+    background: #1ed760;
+    color: #052e16;
+    font-size: 1.05rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(30, 215, 96, 0.5);
+    transition: transform 0.15s;
+}
+
+.sp-play-circle:hover {
+    transform: scale(1.08);
+}
+
+.sp-play-circle:active {
+    transform: scale(0.94);
+}
+
+.sp-status {
+    font-size: 0.95rem;
+    color: #86efac;
+    margin: 4px 0 8px;
+    font-style: italic;
+}
+
+.sp-reward {
+    width: 100%;
+    margin-top: 4px;
+    animation: polaroidEject 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.sp-reward h2 {
+    margin: 2px 0 8px;
+    color: #ffe9a2;
+    font-size: 1.5rem;
+}
+
+.sp-reward p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin: 0 0 12px;
+    color: #fff7e8;
+}
+
+@keyframes phoneSlideUp {
+    0% {
+        opacity: 0;
+        transform: translateY(75px) scale(0.86) rotate(-4deg);
+    }
+    70% {
+        opacity: 1;
+        transform: translateY(-6px) scale(1.02) rotate(1deg);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0deg);
+    }
+}
+
+@keyframes spotifyLogoPop {
+    0% {
+        opacity: 0;
+        transform: scale(0.15) rotate(-25deg);
+    }
+    70% {
+        opacity: 1;
+        transform: scale(1.15) rotate(4deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+@keyframes albumBeat {
+    from { transform: scale(1); }
+    to { transform: scale(1.04); }
+}
+
+@keyframes spotifyProgressLoop {
+    0% { width: 8%; }
+    100% { width: 96%; }
+}
+/* =========================================
+   ESCENA ESCAPE ROOM NAVIDEÑO EN BUCLE (DÍA 18)
+   ========================================= */
+
+.modal-box.is-escape-room {
+    max-width: 560px;
+    border-color: #fbbf24;
+    background: radial-gradient(circle at top, #1e293b 0%, #17132b 62%, #090712 100%);
+    box-shadow:
+        inset 0 0 32px rgba(251, 191, 36, 0.2),
+        0 0 42px rgba(245, 158, 11, 0.3),
+        0 20px 50px rgba(0, 0, 0, 0.92);
+}
+
+.er-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    animation: fadeIn 0.35s ease;
+}
+
+.er-stage h2 {
+    margin: 4px 0 12px;
+    color: #fde68a;
+    font-size: 1.52rem;
+}
+
+/* Habitación del Escape Room con elementos navideños y misteriosos */
+.er-room {
+    position: relative;
+    width: 100%;
+    height: 215px;
+    border-radius: 16px;
+    border: 3px solid #d97706;
+    background: linear-gradient(180deg, #1e1b2e 0%, #2a213d 74%, #3f2318 74%, #26130c 100%);
+    overflow: hidden;
+    box-shadow:
+        inset 0 0 35px rgba(0, 0, 0, 0.85),
+        0 12px 26px rgba(0, 0, 0, 0.8);
+    margin-bottom: 14px;
+}
+
+/* Objetos decorativos de la sala (reloj, cuadro, estantería, árbol, cofre) */
+.er-props {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.er-prop-clock {
+    position: absolute;
+    top: 14px;
+    left: 24px;
+    font-size: 1.65rem;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+}
+
+.er-prop-frame {
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 2px solid #b45309;
+    background: #0f172a;
+    color: #fde047;
+    font-family: "Courier New", monospace;
+    font-size: 0.78rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+}
+
+.er-prop-tree {
+    position: absolute;
+    bottom: 52px;
+    right: 16px;
+    font-size: 3.1rem;
+    line-height: 1;
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.7));
+}
+
+.er-prop-chest {
+    position: absolute;
+    bottom: 50px;
+    left: 18px;
+    font-size: 2rem;
+    line-height: 1;
+}
+
+/* Pistas flotantes que aparecen y desaparecen en bucle */
+.er-clue-bubble {
+    position: absolute;
+    font-size: 1.15rem;
+    opacity: 0;
+    animation: erCluePopLoop 4.5s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 6;
+}
+
+.er-clue-1 { top: 48px; left: 22%; animation-delay: 0.2s; }
+.er-clue-2 { top: 42px; left: 48%; animation-delay: 1.4s; }
+.er-clue-3 { top: 52px; right: 22%; animation-delay: 2.6s; }
+.er-clue-4 { top: 68px; left: 36%; animation-delay: 3.5s; }
+
+/* Los 4 detectives buscando en bucle */
+.er-team {
+    position: absolute;
+    bottom: 18px;
+    left: 0;
+    right: 0;
+    height: 110px;
+    z-index: 4;
+}
+
+.er-person {
+    position: absolute;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 64px;
+}
+
+.er-name-tag {
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(253, 224, 71, 0.55);
+    color: #fef08a;
+    font-size: 0.66rem;
+    font-weight: bold;
+    margin-bottom: 3px;
+    white-space: nowrap;
+}
+
+.er-avatar {
+    position: relative;
+    font-size: 2.15rem;
+    line-height: 1;
+    filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.75));
+}
+
+.er-tool {
+    position: absolute;
+    bottom: -2px;
+    right: -12px;
+    font-size: 1.1rem;
+    animation: erToolInspect 0.9s ease-in-out infinite alternate;
+}
+
+/* Haz de luz de linterna */
+.er-beam {
+    position: absolute;
+    top: 8px;
+    left: 34px;
+    width: 68px;
+    height: 28px;
+    background: linear-gradient(90deg, rgba(254, 240, 138, 0.55) 0%, transparent 100%);
+    clip-path: polygon(0 35%, 100% 0, 100% 100%, 0 65%);
+    pointer-events: none;
+    transform-origin: left center;
+    animation: erBeamSweep 1.6s ease-in-out infinite alternate;
+}
+
+/* Movimientos en bucle independientes para las 4 personas */
+.er-p1 {
+    left: 8%;
+    animation: erSearchPath1 6s ease-in-out infinite;
+}
+
+.er-p2 {
+    left: 31%;
+    animation: erSearchPath2 5.4s ease-in-out infinite;
+}
+
+.er-p3 {
+    left: 54%;
+    animation: erSearchPath3 6.4s ease-in-out infinite;
+}
+
+.er-p4 {
+    left: 76%;
+    animation: erSearchPath4 5.8s ease-in-out infinite;
+}
+
+.er-message {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin: 4px 0 12px;
+    color: #fff7e8;
+}
+
+@keyframes erSearchPath1 {
+    0%, 100% { transform: translate(0px, 0px); }
+    35% { transform: translate(28px, -6px); }
+    70% { transform: translate(-10px, 4px); }
+}
+
+@keyframes erSearchPath2 {
+    0%, 100% { transform: translate(0px, 2px); }
+    40% { transform: translate(-24px, -5px); }
+    75% { transform: translate(22px, -3px); }
+}
+
+@keyframes erSearchPath3 {
+    0%, 100% { transform: translate(0px, -2px); }
+    35% { transform: translate(24px, 5px); }
+    70% { transform: translate(-26px, -4px); }
+}
+
+@keyframes erSearchPath4 {
+    0%, 100% { transform: translate(0px, 0px); }
+    45% { transform: translate(-30px, -6px); }
+    80% { transform: translate(12px, 3px); }
+}
+
+@keyframes erToolInspect {
+    from { transform: rotate(-18deg) scale(0.95); }
+    to { transform: rotate(22deg) scale(1.12); }
+}
+
+@keyframes erBeamSweep {
+    from { transform: rotate(-14deg); opacity: 0.65; }
+    to { transform: rotate(16deg); opacity: 0.95; }
+}
+
+@keyframes erCluePopLoop {
+    0%, 15% {
+        opacity: 0;
+        transform: translateY(8px) scale(0.6);
+    }
+    30%, 55% {
+        opacity: 1;
+        transform: translateY(-6px) scale(1.15);
+    }
+    75%, 100% {
+        opacity: 0;
+        transform: translateY(-16px) scale(0.8);
+    }
+}
+/* =========================================
+   ESCENA TARDE ARREPUCHAMIENTO + BATERÍA SOCIAL (DÍA 20)
+   ========================================= */
+
+.modal-box.is-low-battery {
+    max-width: 580px;
+    border-color: #fb7185;
+    background: radial-gradient(circle at top, #3f1526 0%, #1f0e1c 62%, #0e060d 100%);
+    box-shadow:
+        inset 0 0 32px rgba(251, 113, 133, 0.22),
+        0 0 44px rgba(244, 63, 94, 0.3),
+        0 20px 50px rgba(0, 0, 0, 0.92);
+}
+
+.lb-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    animation: fadeIn 0.35s ease;
+}
+
+/* Indicador visual de batería social agotada */
+.lb-battery-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    border: 1px solid #f87171;
+    background: rgba(220, 38, 38, 0.2);
+    color: #fecaca;
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin: 2px 0 10px;
+}
+
+.lb-battery-icon {
+    position: relative;
+    width: 26px;
+    height: 13px;
+    border-radius: 3px;
+    border: 2px solid #fca5a5;
+    padding: 1px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+}
+
+.lb-battery-icon::after {
+    content: "";
+    position: absolute;
+    right: -4px;
+    width: 2px;
+    height: 6px;
+    background: #fca5a5;
+    border-radius: 0 2px 2px 0;
+}
+
+.lb-battery-level {
+    width: 18%;
+    height: 100%;
+    background: #ef4444;
+    border-radius: 1px;
+    animation: lowBatteryBlink 1s ease-in-out infinite alternate;
+}
+
+.lb-stage h2 {
+    margin: 0 0 8px;
+    color: #ffe9a2;
+    font-size: 1.5rem;
+}
+
+.lb-intro {
+    font-size: 0.98rem;
+    line-height: 1.5;
+    color: #ffe4e6;
+    margin: 0 0 14px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(253, 164, 175, 0.32);
+}
+
+.lb-question-title {
+    margin: 0 0 12px;
+    color: #fde047;
+    font-size: 1.25rem;
+}
+
+/* Rejilla de 3 opciones con imagen */
+.lb-options-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+@media (max-width: 520px) {
+    .lb-options-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.lb-option-card {
+    border-radius: 14px;
+    border: 2px solid rgba(253, 164, 175, 0.4);
+    background: rgba(255, 255, 255, 0.07);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    padding: 0;
+    color: #fff7e8;
+    font-family: Georgia, serif;
+    transition: transform 0.22s, border-color 0.22s, box-shadow 0.22s;
+}
+
+.lb-option-card:hover {
+    transform: translateY(-4px) scale(1.02);
+    border-color: #fde047;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.65);
+}
+
+.lb-option-card.selected {
+    border-color: #34d399;
+    background: linear-gradient(180deg, rgba(16, 185, 129, 0.25), rgba(6, 78, 59, 0.45));
+    box-shadow: 0 0 22px rgba(52, 211, 153, 0.55);
+    transform: scale(1.03);
+}
+
+.lb-option-card img {
+    width: 100%;
+    height: 112px;
+    object-fit: cover;
+    display: block;
+    background: #140810;
+}
+
+.lb-option-label {
+    padding: 10px 8px;
+    font-size: 0.94rem;
+    font-weight: bold;
+    text-align: center;
+    line-height: 1.25;
+}
+
+.lb-result-box {
+    width: 100%;
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(253, 164, 175, 0.4);
+    animation: polaroidEject 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.lb-result-box h3 {
+    margin: 0 0 8px;
+    color: #34d399;
+    font-size: 1.32rem;
+}
+
+.lb-result-box p {
+    font-size: 1.02rem;
+    line-height: 1.55;
+    margin: 0 0 10px;
+    color: #fff7e8;
+}
+
+@keyframes lowBatteryBlink {
+    from { opacity: 0.35; }
+    to { opacity: 1; }
+}
